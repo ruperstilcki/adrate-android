@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name" translatable="false">AdRate</string>
+
+    <!-- Common actions -->
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_more">More</string>
+    <string name="action_ok">OK</string>
+    <string name="action_open">Open</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_save">Save</string>
+
+    <!-- Tabs -->
+    <string name="tab_ads">Ads</string>
+    <string name="tab_history">My ratings</string>
+    <string name="tab_profile">Profile</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Gate -->
+    <string name="not_configured_title">Server not configured</string>
+    <string name="not_configured_text">This build has no server address. Add supabase.url and supabase.key to local.properties and build again.</string>
+    <string name="banned_title">Account suspended</string>
+    <string name="banned_text">Your account was suspended for breaking the community rules. If you think this is a mistake, contact us through the Play Store listing.</string>
+    <string name="update_title">Update required</string>
+    <string name="update_text">This version of AdRate is no longer supported. Please update the app from Google Play.</string>
+
+    <!-- Sign-in -->
+    <string name="signin_tagline">Your opinion on ads counts.</string>
+    <string name="signin_feature_watch">Watch short video ads to the end</string>
+    <string name="signin_feature_rate">Rate them with 1–5 stars and say why</string>
+    <string name="signin_feature_comment">Discuss them with others in the comments</string>
+    <string name="signin_feature_points">Collect points for every rating</string>
+    <string name="signin_google">Sign in with Google</string>
+    <string name="signin_not_configured">Google sign-in is not configured in this build.</string>
+    <string name="signin_failed">Sign-in failed. Please try again.</string>
+    <string name="signin_points_note">Points are a reward for your ratings and have no guaranteed cash value.</string>
+
+    <!-- Onboarding and profile -->
+    <string name="onboarding_title">Welcome to AdRate</string>
+    <string name="onboarding_text">Choose the nickname others will see next to your comments.</string>
+    <string name="onboarding_adult">I am 18 or older</string>
+    <string name="onboarding_terms">I accept the Terms of use and the Privacy policy</string>
+    <string name="onboarding_points_note">You get points for ratings, not for watching Google ads. Points have no guaranteed cash value; if paying them out ever becomes possible, the rules will be published in advance.</string>
+    <string name="onboarding_continue">Continue</string>
+    <string name="legal_terms">Terms of use</string>
+    <string name="legal_privacy">Privacy policy</string>
+    <string name="profile_nickname">Nickname</string>
+    <string name="profile_nickname_hint">2–30 characters, visible to everyone</string>
+    <string name="profile_optional_title">About you (optional)</string>
+    <string name="profile_optional_text">Only used in anonymous statistics for advertisers. Never shown to other users.</string>
+    <string name="profile_birth_year">Year of birth</string>
+    <string name="profile_gender">Gender</string>
+    <string name="profile_city">City</string>
+    <string name="gender_female">Female</string>
+    <string name="gender_male">Male</string>
+    <string name="gender_other">Other</string>
+    <string name="gender_unknown">Not specified</string>
+    <string name="profile_edit">Edit profile</string>
+    <string name="profile_level">Level %1$d</string>
+    <string name="profile_level_max">Top level reached</string>
+    <string name="profile_balance">Points balance</string>
+    <string name="profile_points_history">Points history</string>
+    <string name="profile_stat_ratings">Ratings in total</string>
+    <string name="profile_stat_today">Rewarded ratings today</string>
+    <string name="profile_stat_lifetime">Points earned in total</string>
+    <string name="profile_points_note">Points are earned by rating ads. They have no guaranteed cash value for now.</string>
+    <string name="points_history_empty">No points yet. Rate an ad to earn your first ones.</string>
+    <string name="ledger_rating">Rating</string>
+    <string name="ledger_ad_pause">Ad pause</string>
+    <string name="ledger_admin_adjust">Correction</string>
+    <string name="ledger_payout">Payout</string>
+
+    <!-- Feed -->
+    <string name="feed_empty">You have rated every ad. New ones are coming soon!</string>
+    <string name="feed_today">Rewarded ratings today: %1$d / %2$d</string>
+    <string name="feed_cap_reached">Daily limit reached. You can still rate, but without points until tomorrow.</string>
+    <string name="feed_rate_now">Watched. Rate it now</string>
+
+    <!-- Watch -->
+    <string name="watch_playback_error">The video could not be played. Check your connection.</string>
+    <string name="watch_not_complete">The ad was not watched to the end. Start again to rate it.</string>
+    <string name="watch_pause">Pause</string>
+    <string name="watch_play">Play</string>
+    <string name="watch_mute">Mute</string>
+    <string name="watch_unmute">Unmute</string>
+    <string name="watch_no_skip">Watch to the end to rate</string>
+    <string name="watch_confirming">Confirming…</string>
+    <string name="watch_restart">Start again</string>
+    <string name="watch_leave_title">Stop watching?</string>
+    <string name="watch_leave_text">You can rate an ad only after watching it to the end. If you leave now, you will have to start from the beginning.</string>
+    <string name="watch_leave">Leave</string>
+
+    <!-- Rate -->
+    <string name="rate_title">Your rating</string>
+    <string name="rate_stars_question">How would you rate this ad?</string>
+    <string name="rate_like_question">Did you like it?</string>
+    <string name="rate_like">Like</string>
+    <string name="rate_dislike">Dislike</string>
+    <string name="rate_tags_question">What describes it best? (optional, up to 5)</string>
+    <string name="rate_reason">Why? (optional)</string>
+    <string name="rate_reason_hint">What did you like or dislike about it?</string>
+    <string name="rate_post_publicly">Also post it as a public comment</string>
+    <string name="rate_submit">Submit rating</string>
+    <string name="rate_required_hint">Choose the stars and like or dislike.</string>
+    <string name="rate_thanks">Thanks for your rating!</string>
+    <string name="tag_funny">Funny</string>
+    <string name="tag_informative">Informative</string>
+    <string name="tag_creative">Creative</string>
+    <string name="tag_memorable">Memorable</string>
+    <string name="tag_annoying">Annoying</string>
+    <string name="tag_too_long">Too long</string>
+    <string name="tag_boring">Boring</string>
+    <string name="tag_confusing">Confusing</string>
+
+    <!-- Categories -->
+    <string name="category_food">Food</string>
+    <string name="category_drinks">Drinks</string>
+    <string name="category_tech">Tech</string>
+    <string name="category_fashion">Fashion</string>
+    <string name="category_beauty">Beauty</string>
+    <string name="category_auto">Cars</string>
+    <string name="category_finance">Finance</string>
+    <string name="category_telecom">Telecom</string>
+    <string name="category_retail">Shops</string>
+    <string name="category_travel">Travel</string>
+    <string name="category_entertainment">Entertainment</string>
+    <string name="category_other">Other</string>
+
+    <!-- Comments -->
+    <string name="comments_next_ad">Next ad</string>
+    <string name="comments_write">Write a comment…</string>
+    <string name="comments_send">Send</string>
+    <string name="comments_replying_to">Replying to %1$s</string>
+    <string name="comments_empty">No comments yet. Be the first!</string>
+    <string name="comments_like">Like</string>
+    <string name="comments_reply">Reply</string>
+    <string name="comments_report">Report</string>
+    <string name="comments_report_title">Report comment</string>
+    <string name="comments_reported">Thanks, we will review it.</string>
+    <string name="comments_block">Block</string>
+    <string name="comments_block_title">Block %1$s?</string>
+    <string name="comments_block_text">You will no longer see their comments. You can unblock them in Settings.</string>
+    <string name="comments_blocked">User blocked</string>
+    <string name="comments_delete_title">Delete comment?</string>
+    <string name="comments_delete_text">The comment and the replies to it will be removed.</string>
+    <string name="report_spam">Spam or advertising</string>
+    <string name="report_abuse">Harassment or insults</string>
+    <string name="report_hate">Hate speech</string>
+    <string name="report_sexual">Sexual content</string>
+    <string name="report_other">Something else</string>
+    <string name="summary_title">What others think</string>
+    <string name="summary_like_ratio">liked it</string>
+
+    <!-- History -->
+    <string name="history_empty">You have not rated any ads yet.</string>
+
+    <!-- Settings -->
+    <string name="settings_general">General</string>
+    <string name="settings_language">Language</string>
+    <string name="language_system">System default</string>
+    <string name="language_en" translatable="false">English</string>
+    <string name="language_sr_latn" translatable="false">Srpski (latinica)</string>
+    <string name="settings_ads">Ads</string>
+    <string name="settings_privacy_options">Ad privacy options</string>
+    <string name="settings_community">Community</string>
+    <string name="settings_blocked_users">Blocked users</string>
+    <string name="settings_admin">Administration</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_account">Account</string>
+    <string name="settings_sign_out">Sign out</string>
+    <string name="settings_delete_account">Delete account</string>
+    <string name="settings_delete_account_hint">Removes your profile, points and comments</string>
+    <string name="delete_title">Delete your account?</string>
+    <string name="delete_text">Your profile, points, comments and personal data are deleted permanently. Your ratings stay in the statistics anonymously. This cannot be undone.</string>
+    <string name="delete_confirm">Delete permanently</string>
+    <string name="blocked_empty">You have not blocked anyone.</string>
+    <string name="blocked_unblock">Unblock</string>
+
+    <!-- Ad pause -->
+    <string name="pause_title">Pause Google ads</string>
+    <string name="pause_text" tools:ignore="PluralsCandidate">A Google ad is shown after every %1$d ratings. Pause them for a while with your points.</string>
+    <string name="pause_active_until">Ads paused until %1$s</string>
+    <string name="pause_1h">1 hour</string>
+    <string name="pause_24h">24 hours</string>
+    <string name="pause_option">%1$s · %2$s</string>
+    <string name="pause_confirm_title">Pause ads?</string>
+    <string name="pause_confirm_text">Pause Google ads for %1$s for %2$s?</string>
+    <string name="pause_buy">Pause</string>
+    <string name="pause_bought">Ads paused</string>
+
+    <!-- Errors (server codes, RpcError) -->
+    <string name="error_network">No connection. Check the internet and try again.</string>
+    <string name="error_not_authenticated">Your session has expired. Please sign in again.</string>
+    <string name="error_banned">Your account is suspended.</string>
+    <string name="error_terms_required">Please accept the current terms first.</string>
+    <string name="error_underage">AdRate is for people aged 18 or older.</string>
+    <string name="error_invalid_name">The nickname must have 2–30 characters.</string>
+    <string name="error_invalid_birth_year">Enter a valid year of birth (you must be 18 or older).</string>
+    <string name="error_ad_unavailable">This ad is no longer available.</string>
+    <string name="error_already_rated">You have already rated this ad.</string>
+    <string name="error_rate_limited">Too many attempts. Please wait a little.</string>
+    <string name="error_view_expired">This viewing has expired. Watch the ad again.</string>
+    <string name="error_not_watched">The ad has not been watched to the end yet.</string>
+    <string name="error_rate_first">Rate the ad first to join the discussion.</string>
+    <string name="error_comment_not_found">The comment no longer exists.</string>
+    <string name="error_insufficient_points">You do not have enough points.</string>
+    <string name="error_pause_unavailable">Ad pauses are not available right now.</string>
+    <string name="error_pause_limit">The pause would be longer than allowed.</string>
+    <string name="error_forbidden">You are not allowed to do this.</string>
+    <string name="error_admin_cannot_self_delete">An administrator account cannot be deleted from the app.</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+
+    <!-- Admin -->
+    <string name="admin_title">Ads (admin)</string>
+    <string name="admin_reports">Reported comments</string>
+    <string name="admin_monetization">Monetization</string>
+    <string name="admin_new_ad">New ad</string>
+    <string name="admin_no_ads">No ads yet. Upload the first one.</string>
+    <string name="admin_active">Active</string>
+    <string name="admin_inactive">Inactive</string>
+    <string name="admin_preview">Preview</string>
+    <string name="admin_row_numbers">Watched %1$d/%2$d · ratings %3$d · points %4$d</string>
+    <string name="upload_in_progress">Uploading “%1$s”…</string>
+    <string name="upload_done">Upload finished. The ad is inactive until you switch it on.</string>
+    <string name="upload_failed">Upload failed: %1$s</string>
+
+    <string name="editor_edit_title">Edit ad</string>
+    <string name="editor_video">Video</string>
+    <string name="editor_video_rules" tools:ignore="PluralsCandidate">MP4, %1$d–%2$d seconds, at most %3$d MB. 720p at about 2 Mbps is enough.</string>
+    <string name="editor_pick_video">Choose video</string>
+    <string name="editor_change_video">Choose another video</string>
+    <string name="editor_video_unreadable">The file could not be read as a video.</string>
+    <string name="editor_large_file">Large file: every view costs traffic. Consider compressing it.</string>
+    <string name="editor_problem_not_mp4">The file is not an MP4 video.</string>
+    <string name="editor_problem_no_video">The file has no video track.</string>
+    <string name="editor_problem_too_short">The video is too short.</string>
+    <string name="editor_problem_too_long">The video is too long.</string>
+    <string name="editor_problem_too_big">The file is too large.</string>
+    <string name="editor_title">Title</string>
+    <string name="editor_brand">Brand</string>
+    <string name="editor_category">Category</string>
+    <string name="editor_description">Description (optional)</string>
+    <string name="editor_points">Points per rating</string>
+    <string name="editor_budget">Rewarded ratings limit</string>
+    <string name="editor_budget_none">No limit</string>
+    <string name="editor_active">Active</string>
+    <string name="editor_active_hint">Active ads are shown to users.</string>
+    <string name="editor_new_inactive_note">The ad is saved as inactive. Check it in the preview, then switch it on.</string>
+    <string name="editor_upload">Upload</string>
+    <string name="editor_upload_running">Another upload is still running. Wait for it to finish.</string>
+
+    <string name="stats_tags">Tags</string>
+    <string name="stats_no_tags">No tags yet.</string>
+    <string name="stats_age">By age</string>
+    <string name="stats_gender">By gender</string>
+    <string name="stats_reasons" tools:ignore="PluralsCandidate">Reasons (%1$d latest)</string>
+    <string name="stats_no_reasons">No written reasons yet.</string>
+    <string name="stats_views">Started %1$d · completed %2$d · abandoned %3$d · completion %4$d%%</string>
+
+    <string name="reports_empty">No open reports.</string>
+    <string name="reports_meta" tools:ignore="PluralsCandidate">%1$d reports · %2$s · %3$s</string>
+    <string name="reports_hidden">Hidden from users</string>
+    <string name="reports_banned">suspended</string>
+    <string name="reports_hide">Hide</string>
+    <string name="reports_unhide">Show</string>
+    <string name="reports_dismiss">Dismiss reports</string>
+    <string name="reports_ban">Suspend author</string>
+    <string name="reports_unban">Lift suspension</string>
+    <string name="reports_ban_title">Suspend %1$s?</string>
+    <string name="reports_ban_text">The user can no longer use the app, and their comments are hidden from everyone.</string>
+
+    <string name="monetization_ads">Google ads (AdMob)</string>
+    <string name="monetization_admob">Show Google ads</string>
+    <string name="monetization_admob_hint">Interstitial after ratings, for all users</string>
+    <string name="monetization_not_configured">This build has no AdMob IDs; ads cannot appear even when switched on.</string>
+    <string name="monetization_every_n">Ad after every N ratings</string>
+    <string name="monetization_min_interval">Minimum gap (s)</string>
+    <string name="monetization_frequency_hint">AdMob rules: at most one interstitial per two user actions (N ≥ 2), never two in a row.</string>
+    <string name="monetization_pause">Ad pause for points</string>
+    <string name="monetization_pause_enabled">Sell ad pauses</string>
+    <string name="monetization_pause_hint">Only offered while Google ads are on</string>
+    <string name="monetization_price_1h">Price for 1 h (pts)</string>
+    <string name="monetization_price_24h">Price for 24 h (pts)</string>
+    <string name="monetization_pause_max">Max pause (h)</string>
+    <string name="monetization_economy">Economy</string>
+    <string name="monetization_ecpm">eCPM (USD)</string>
+    <string name="monetization_point_value">Point value (USD)</string>
+    <string name="monetization_pool" formatted="false">Payout pool (%)</string>
+    <string name="monetization_ratings_per_hour">Ratings/hour (heavy user)</string>
+    <string name="monetization_margin">Pause margin (×)</string>
+    <string name="monetization_daily_cap">Daily rewarded ratings</string>
+    <string name="monetization_advanced">Advanced</string>
+    <string name="monetization_terms_version">Terms version</string>
+    <string name="monetization_min_version">Minimum app version</string>
+    <string name="monetization_advanced_hint">Raising the terms version asks everyone to accept the terms again. The minimum version code blocks older apps.</string>
+    <string name="monetization_invalid">Some values are missing or out of range.</string>
+    <string name="monetization_saved">Saved</string>
+    <string name="calc_title">Calculator</string>
+    <string name="calc_revenue_per_rating">Ad revenue per rating</string>
+    <string name="calc_pool_per_rating">Payout pool per rating</string>
+    <string name="calc_sustainable_points">Points per rating covered by the pool</string>
+    <string name="calc_min_1h">Minimum price for 1 h</string>
+    <string name="calc_min_24h">Minimum price for 24 h</string>
+    <string name="calc_note">Payouts (later) come only from the pool of revenue actually received and are shared pro rata, so the nominal point value is a ceiling, not a promise.</string>
+    <string name="calc_price_too_low">A pause price is below the minimum: a pause would cost more ad revenue than its points are worth.</string>
+
+    <!-- Plurals -->
+    <plurals name="points">
+        <item quantity="one">%1$d point</item>
+        <item quantity="other">%1$d points</item>
+    </plurals>
+    <plurals name="stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
+    <plurals name="ratings">
+        <item quantity="one">%1$d rating</item>
+        <item quantity="other">%1$d ratings</item>
+    </plurals>
+    <plurals name="level_next">
+        <item quantity="one">%1$d more point to level %2$d</item>
+        <item quantity="other">%1$d more points to level %2$d</item>
+    </plurals>
+    <plurals name="pause_max">
+        <item quantity="one">A pause can last at most %1$d hour in total.</item>
+        <item quantity="other">A pause can last at most %1$d hours in total.</item>
+    </plurals>
+    <plurals name="rate_thanks_points">
+        <item quantity="one">Thanks! You earned %1$d point.</item>
+        <item quantity="other">Thanks! You earned %1$d points.</item>
+    </plurals>
+</resources>

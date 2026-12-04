@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common actions -->
+    <string name="action_back">Nazad</string>
+    <string name="action_cancel">Otkaži</string>
+    <string name="action_close">Zatvori</string>
+    <string name="action_delete">Obriši</string>
+    <string name="action_more">Još</string>
+    <string name="action_ok">U redu</string>
+    <string name="action_open">Otvori</string>
+    <string name="action_refresh">Osveži</string>
+    <string name="action_retry">Pokušaj ponovo</string>
+    <string name="action_save">Sačuvaj</string>
+
+    <!-- Tabs -->
+    <string name="tab_ads">Reklame</string>
+    <string name="tab_history">Moje ocene</string>
+    <string name="tab_profile">Profil</string>
+    <string name="tab_settings">Podešavanja</string>
+
+    <!-- Gate -->
+    <string name="not_configured_title">Server nije podešen</string>
+    <string name="not_configured_text">Ova verzija nema adresu servera. Dodaj supabase.url i supabase.key u local.properties i ponovo napravi build.</string>
+    <string name="banned_title">Nalog je suspendovan</string>
+    <string name="banned_text">Tvoj nalog je suspendovan zbog kršenja pravila zajednice. Ako misliš da je u pitanju greška, javi nam se preko stranice aplikacije na Play prodavnici.</string>
+    <string name="update_title">Potrebno je ažuriranje</string>
+    <string name="update_text">Ova verzija AdRate-a više nije podržana. Ažuriraj aplikaciju preko Google Play-a.</string>
+
+    <!-- Sign-in -->
+    <string name="signin_tagline">Tvoje mišljenje o reklamama je važno.</string>
+    <string name="signin_feature_watch">Odgledaj kratke video reklame do kraja</string>
+    <string name="signin_feature_rate">Oceni ih sa 1–5 zvezdica i reci zašto</string>
+    <string name="signin_feature_comment">Razgovaraj o njima sa drugima u komentarima</string>
+    <string name="signin_feature_points">Skupljaj poene za svaku ocenu</string>
+    <string name="signin_google">Prijavi se Google nalogom</string>
+    <string name="signin_not_configured">Google prijava nije podešena u ovoj verziji.</string>
+    <string name="signin_failed">Prijava nije uspela. Pokušaj ponovo.</string>
+    <string name="signin_points_note">Poeni su nagrada za tvoje ocene i nemaju garantovanu novčanu vrednost.</string>
+
+    <!-- Onboarding and profile -->
+    <string name="onboarding_title">Dobro došao u AdRate</string>
+    <string name="onboarding_text">Izaberi nadimak koji će drugi videti pored tvojih komentara.</string>
+    <string name="onboarding_adult">Imam 18 ili više godina</string>
+    <string name="onboarding_terms">Prihvatam Uslove korišćenja i Politiku privatnosti</string>
+    <string name="onboarding_points_note">Poene dobijaš za ocene, ne za gledanje Google reklama. Poeni nemaju garantovanu novčanu vrednost; ako isplata ikada postane moguća, pravila će biti objavljena unapred.</string>
+    <string name="onboarding_continue">Nastavi</string>
+    <string name="legal_terms">Uslovi korišćenja</string>
+    <string name="legal_privacy">Politika privatnosti</string>
+    <string name="profile_nickname">Nadimak</string>
+    <string name="profile_nickname_hint">2–30 znakova, vidljiv svima</string>
+    <string name="profile_optional_title">O tebi (nije obavezno)</string>
+    <string name="profile_optional_text">Koristi se samo u anonimnoj statistici za oglašivače. Drugi korisnici to nikada ne vide.</string>
+    <string name="profile_birth_year">Godina rođenja</string>
+    <string name="profile_gender">Pol</string>
+    <string name="profile_city">Grad</string>
+    <string name="gender_female">Ženski</string>
+    <string name="gender_male">Muški</string>
+    <string name="gender_other">Drugo</string>
+    <string name="gender_unknown">Nije navedeno</string>
+    <string name="profile_edit">Izmeni profil</string>
+    <string name="profile_level">Nivo %1$d</string>
+    <string name="profile_level_max">Dostignut je najviši nivo</string>
+    <string name="profile_balance">Stanje poena</string>
+    <string name="profile_points_history">Istorija poena</string>
+    <string name="profile_stat_ratings">Ukupno ocena</string>
+    <string name="profile_stat_today">Nagrađene ocene danas</string>
+    <string name="profile_stat_lifetime">Ukupno zarađeno poena</string>
+    <string name="profile_points_note">Poeni se dobijaju ocenjivanjem reklama. Za sada nemaju garantovanu novčanu vrednost.</string>
+    <string name="points_history_empty">Još nemaš poena. Oceni reklamu i dobij prve.</string>
+    <string name="ledger_rating">Ocena</string>
+    <string name="ledger_ad_pause">Pauza reklama</string>
+    <string name="ledger_admin_adjust">Korekcija</string>
+    <string name="ledger_payout">Isplata</string>
+
+    <!-- Feed -->
+    <string name="feed_empty">Ocenio si sve reklame. Nove stižu uskoro!</string>
+    <string name="feed_today">Nagrađene ocene danas: %1$d / %2$d</string>
+    <string name="feed_cap_reached">Dnevni limit je dostignut. I dalje možeš da ocenjuješ, ali bez poena do sutra.</string>
+    <string name="feed_rate_now">Odgledano. Oceni sada</string>
+
+    <!-- Watch -->
+    <string name="watch_playback_error">Video ne može da se pusti. Proveri internet vezu.</string>
+    <string name="watch_not_complete">Reklama nije odgledana do kraja. Počni ponovo da bi mogao da je oceniš.</string>
+    <string name="watch_pause">Pauza</string>
+    <string name="watch_play">Pusti</string>
+    <string name="watch_mute">Isključi zvuk</string>
+    <string name="watch_unmute">Uključi zvuk</string>
+    <string name="watch_no_skip">Odgledaj do kraja da bi ocenio</string>
+    <string name="watch_confirming">Potvrđujem…</string>
+    <string name="watch_restart">Počni ponovo</string>
+    <string name="watch_leave_title">Prekinuti gledanje?</string>
+    <string name="watch_leave_text">Reklamu možeš da oceniš tek kad je odgledaš do kraja. Ako sada izađeš, moraćeš da kreneš ispočetka.</string>
+    <string name="watch_leave">Izađi</string>
+
+    <!-- Rate -->
+    <string name="rate_title">Tvoja ocena</string>
+    <string name="rate_stars_question">Kako ocenjuješ ovu reklamu?</string>
+    <string name="rate_like_question">Da li ti se dopada?</string>
+    <string name="rate_like">Dopada mi se</string>
+    <string name="rate_dislike">Ne dopada mi se</string>
+    <string name="rate_tags_question">Šta je najbolje opisuje? (nije obavezno, do 5)</string>
+    <string name="rate_reason">Zašto? (nije obavezno)</string>
+    <string name="rate_reason_hint">Šta ti se dopalo ili nije dopalo?</string>
+    <string name="rate_post_publicly">Objavi i kao javni komentar</string>
+    <string name="rate_submit">Pošalji ocenu</string>
+    <string name="rate_required_hint">Izaberi zvezdice i da li ti se dopada.</string>
+    <string name="rate_thanks">Hvala na oceni!</string>
+    <string name="tag_funny">Smešna</string>
+    <string name="tag_informative">Informativna</string>
+    <string name="tag_creative">Kreativna</string>
+    <string name="tag_memorable">Pamtljiva</string>
+    <string name="tag_annoying">Iritantna</string>
+    <string name="tag_too_long">Predugačka</string>
+    <string name="tag_boring">Dosadna</string>
+    <string name="tag_confusing">Zbunjujuća</string>
+
+    <!-- Categories -->
+    <string name="category_food">Hrana</string>
+    <string name="category_drinks">Pića</string>
+    <string name="category_tech">Tehnologija</string>
+    <string name="category_fashion">Moda</string>
+    <string name="category_beauty">Lepota</string>
+    <string name="category_auto">Automobili</string>
+    <string name="category_finance">Finansije</string>
+    <string name="category_telecom">Telekomunikacije</string>
+    <string name="category_retail">Prodavnice</string>
+    <string name="category_travel">Putovanja</string>
+    <string name="category_entertainment">Zabava</string>
+    <string name="category_other">Ostalo</string>
+
+    <!-- Comments -->
+    <string name="comments_next_ad">Sledeća reklama</string>
+    <string name="comments_write">Napiši komentar…</string>
+    <string name="comments_send">Pošalji</string>
+    <string name="comments_replying_to">Odgovor za %1$s</string>
+    <string name="comments_empty">Još nema komentara. Budi prvi!</string>
+    <string name="comments_like">Sviđa mi se</string>
+    <string name="comments_reply">Odgovori</string>
+    <string name="comments_report">Prijavi</string>
+    <string name="comments_report_title">Prijavi komentar</string>
+    <string name="comments_reported">Hvala, pregledaćemo ga.</string>
+    <string name="comments_block">Blokiraj</string>
+    <string name="comments_block_title">Blokirati korisnika %1$s?</string>
+    <string name="comments_block_text">Više nećeš videti njegove komentare. Blokadu možeš da skineš u Podešavanjima.</string>
+    <string name="comments_blocked">Korisnik je blokiran</string>
+    <string name="comments_delete_title">Obrisati komentar?</string>
+    <string name="comments_delete_text">Komentar i odgovori na njega biće uklonjeni.</string>
+    <string name="report_spam">Spam ili reklamiranje</string>
+    <string name="report_abuse">Uznemiravanje ili vređanje</string>
+    <string name="report_hate">Govor mržnje</string>
+    <string name="report_sexual">Seksualni sadržaj</string>
+    <string name="report_other">Nešto drugo</string>
+    <string name="summary_title">Šta drugi misle</string>
+    <string name="summary_like_ratio">se dopada</string>
+
+    <!-- History -->
+    <string name="history_empty">Još nisi ocenio nijednu reklamu.</string>
+
+    <!-- Settings -->
+    <string name="settings_general">Opšte</string>
+    <string name="settings_language">Jezik</string>
+    <string name="language_system">Jezik sistema</string>
+    <string name="settings_ads">Reklame</string>
+    <string name="settings_privacy_options">Podešavanja privatnosti reklama</string>
+    <string name="settings_community">Zajednica</string>
+    <string name="settings_blocked_users">Blokirani korisnici</string>
+    <string name="settings_admin">Administracija</string>
+    <string name="settings_about">O aplikaciji</string>
+    <string name="settings_version">Verzija</string>
+    <string name="settings_account">Nalog</string>
+    <string name="settings_sign_out">Odjavi se</string>
+    <string name="settings_delete_account">Obriši nalog</string>
+    <string name="settings_delete_account_hint">Briše tvoj profil, poene i komentare</string>
+    <string name="delete_title">Obrisati nalog?</string>
+    <string name="delete_text">Tvoj profil, poeni, komentari i lični podaci se trajno brišu. Tvoje ocene ostaju anonimno u statistici. Ovo ne može da se poništi.</string>
+    <string name="delete_confirm">Obriši trajno</string>
+    <string name="blocked_empty">Nisi blokirao nikoga.</string>
+    <string name="blocked_unblock">Odblokiraj</string>
+
+    <!-- Ad pause -->
+    <string name="pause_title">Pauziraj Google reklame</string>
+    <string name="pause_text">Google reklama se prikazuje posle svakih %1$d ocena. Pauziraj ih na neko vreme svojim poenima.</string>
+    <string name="pause_active_until">Reklame su pauzirane do %1$s</string>
+    <string name="pause_1h">1 sat</string>
+    <string name="pause_24h">24 sata</string>
+    <string name="pause_option">%1$s · %2$s</string>
+    <string name="pause_confirm_title">Pauzirati reklame?</string>
+    <string name="pause_confirm_text">Pauzirati Google reklame na %1$s za %2$s?</string>
+    <string name="pause_buy">Pauziraj</string>
+    <string name="pause_bought">Reklame su pauzirane</string>
+
+    <!-- Errors (server codes, RpcError) -->
+    <string name="error_network">Nema veze. Proveri internet i pokušaj ponovo.</string>
+    <string name="error_not_authenticated">Sesija je istekla. Prijavi se ponovo.</string>
+    <string name="error_banned">Tvoj nalog je suspendovan.</string>
+    <string name="error_terms_required">Prvo prihvati važeće uslove korišćenja.</string>
+    <string name="error_underage">AdRate je za osobe sa 18 ili više godina.</string>
+    <string name="error_invalid_name">Nadimak mora imati 2–30 znakova.</string>
+    <string name="error_invalid_birth_year">Unesi ispravnu godinu rođenja (moraš imati najmanje 18 godina).</string>
+    <string name="error_ad_unavailable">Ova reklama više nije dostupna.</string>
+    <string name="error_already_rated">Već si ocenio ovu reklamu.</string>
+    <string name="error_rate_limited">Previše pokušaja. Sačekaj malo.</string>
+    <string name="error_view_expired">Ovo gledanje je isteklo. Odgledaj reklamu ponovo.</string>
+    <string name="error_not_watched">Reklama još nije odgledana do kraja.</string>
+    <string name="error_rate_first">Prvo oceni reklamu da bi učestvovao u razgovoru.</string>
+    <string name="error_comment_not_found">Komentar više ne postoji.</string>
+    <string name="error_insufficient_points">Nemaš dovoljno poena.</string>
+    <string name="error_pause_unavailable">Pauza reklama trenutno nije dostupna.</string>
+    <string name="error_pause_limit">Pauza bi bila duža od dozvoljene.</string>
+    <string name="error_forbidden">Nemaš dozvolu za ovo.</string>
+    <string name="error_admin_cannot_self_delete">Administratorski nalog ne može da se obriše iz aplikacije.</string>
+    <string name="error_generic">Nešto nije u redu. Pokušaj ponovo.</string>
+
+    <!-- Admin -->
+    <string name="admin_title">Reklame (admin)</string>
+    <string name="admin_reports">Prijavljeni komentari</string>
+    <string name="admin_monetization">Monetizacija</string>
+    <string name="admin_new_ad">Nova reklama</string>
+    <string name="admin_no_ads">Još nema reklama. Postavi prvu.</string>
+    <string name="admin_active">Aktivna</string>
+    <string name="admin_inactive">Neaktivna</string>
+    <string name="admin_preview">Pregled</string>
+    <string name="admin_row_numbers">Odgledano %1$d/%2$d · ocena %3$d · poena %4$d</string>
+    <string name="upload_in_progress">Šaljem „%1$s“…</string>
+    <string name="upload_done">Slanje je završeno. Reklama je neaktivna dok je ne uključiš.</string>
+    <string name="upload_failed">Slanje nije uspelo: %1$s</string>
+
+    <string name="editor_edit_title">Izmeni reklamu</string>
+    <string name="editor_video">Video</string>
+    <string name="editor_video_rules">MP4, %1$d–%2$d sekundi, najviše %3$d MB. Dovoljno je 720p sa oko 2 Mbps.</string>
+    <string name="editor_pick_video">Izaberi video</string>
+    <string name="editor_change_video">Izaberi drugi video</string>
+    <string name="editor_video_unreadable">Fajl ne može da se pročita kao video.</string>
+    <string name="editor_large_file">Veliki fajl: svako gledanje troši saobraćaj. Razmisli o kompresiji.</string>
+    <string name="editor_problem_not_mp4">Fajl nije MP4 video.</string>
+    <string name="editor_problem_no_video">Fajl nema video zapis.</string>
+    <string name="editor_problem_too_short">Video je prekratak.</string>
+    <string name="editor_problem_too_long">Video je predugačak.</string>
+    <string name="editor_problem_too_big">Fajl je prevelik.</string>
+    <string name="editor_title">Naslov</string>
+    <string name="editor_brand">Brend</string>
+    <string name="editor_category">Kategorija</string>
+    <string name="editor_description">Opis (nije obavezno)</string>
+    <string name="editor_points">Poena po oceni</string>
+    <string name="editor_budget">Limit nagrađenih ocena</string>
+    <string name="editor_budget_none">Bez limita</string>
+    <string name="editor_active">Aktivna</string>
+    <string name="editor_active_hint">Aktivne reklame se prikazuju korisnicima.</string>
+    <string name="editor_new_inactive_note">Reklama se čuva kao neaktivna. Proveri je u pregledu, pa je uključi.</string>
+    <string name="editor_upload">Pošalji</string>
+    <string name="editor_upload_running">Drugo slanje je još u toku. Sačekaj da se završi.</string>
+
+    <string name="stats_tags">Oznake</string>
+    <string name="stats_no_tags">Još nema oznaka.</string>
+    <string name="stats_age">Po uzrastu</string>
+    <string name="stats_gender">Po polu</string>
+    <string name="stats_reasons">Obrazloženja (poslednjih %1$d)</string>
+    <string name="stats_no_reasons">Još nema napisanih obrazloženja.</string>
+    <string name="stats_views">Započeto %1$d · završeno %2$d · prekinuto %3$d · završenost %4$d%%</string>
+
+    <string name="reports_empty">Nema otvorenih prijava.</string>
+    <string name="reports_meta">Prijava: %1$d · %2$s · %3$s</string>
+    <string name="reports_hidden">Sakriven od korisnika</string>
+    <string name="reports_banned">suspendovan</string>
+    <string name="reports_hide">Sakrij</string>
+    <string name="reports_unhide">Prikaži</string>
+    <string name="reports_dismiss">Odbaci prijave</string>
+    <string name="reports_ban">Suspenduj autora</string>
+    <string name="reports_unban">Ukini suspenziju</string>
+    <string name="reports_ban_title">Suspendovati korisnika %1$s?</string>
+    <string name="reports_ban_text">Korisnik više ne može da koristi aplikaciju, a njegovi komentari se sakrivaju od svih.</string>
+
+    <string name="monetization_ads">Google reklame (AdMob)</string>
+    <string name="monetization_admob">Prikazuj Google reklame</string>
+    <string name="monetization_admob_hint">Interstitial posle ocena, za sve korisnike</string>
+    <string name="monetization_not_configured">Ova verzija nema AdMob ID-jeve; reklame se ne mogu pojaviti ni kad su uključene.</string>
+    <string name="monetization_every_n">Reklama posle svakih N ocena</string>
+    <string name="monetization_min_interval">Najmanji razmak (s)</string>
+    <string name="monetization_frequency_hint">AdMob pravila: najviše jedan interstitial na dve radnje korisnika (N ≥ 2), nikad dva zaredom.</string>
+    <string name="monetization_pause">Pauza reklama za poene</string>
+    <string name="monetization_pause_enabled">Prodaji pauze reklama</string>
+    <string name="monetization_pause_hint">Nudi se samo dok su Google reklame uključene</string>
+    <string name="monetization_price_1h">Cena za 1 h (poena)</string>
+    <string name="monetization_price_24h">Cena za 24 h (poena)</string>
+    <string name="monetization_pause_max">Najduža pauza (h)</string>
+    <string name="monetization_economy">Ekonomija</string>
+    <string name="monetization_ecpm">eCPM (USD)</string>
+    <string name="monetization_point_value">Vrednost poena (USD)</string>
+    <string name="monetization_pool" formatted="false">Fond za isplate (%)</string>
+    <string name="monetization_ratings_per_hour">Ocena na sat (aktivan korisnik)</string>
+    <string name="monetization_margin">Marža pauze (×)</string>
+    <string name="monetization_daily_cap">Nagrađenih ocena dnevno</string>
+    <string name="monetization_advanced">Napredno</string>
+    <string name="monetization_terms_version">Verzija uslova</string>
+    <string name="monetization_min_version">Najmanja verzija aplikacije</string>
+    <string name="monetization_advanced_hint">Povećanje verzije uslova traži od svih da ponovo prihvate uslove. Najmanja verzija (version code) blokira starije aplikacije.</string>
+    <string name="monetization_invalid">Neke vrednosti nedostaju ili su van dozvoljenog opsega.</string>
+    <string name="monetization_saved">Sačuvano</string>
+    <string name="calc_title">Kalkulator</string>
+    <string name="calc_revenue_per_rating">Prihod od reklama po oceni</string>
+    <string name="calc_pool_per_rating">Fond za isplate po oceni</string>
+    <string name="calc_sustainable_points">Poena po oceni koje fond pokriva</string>
+    <string name="calc_min_1h">Najniža cena za 1 h</string>
+    <string name="calc_min_24h">Najniža cena za 24 h</string>
+    <string name="calc_note">Isplate (kasnije) idu samo iz fonda stvarno primljenog prihoda i dele se srazmerno, pa je nominalna vrednost poena gornja granica, a ne obećanje.</string>
+    <string name="calc_price_too_low">Cena pauze je ispod najniže: pauza bi koštala više prihoda od reklama nego što vrede njeni poeni.</string>
+
+    <!-- Plurals (one: 1, 21, 31…; few: 2–4, 22–24…; other: the rest) -->
+    <plurals name="points">
+        <item quantity="one">%1$d poen</item>
+        <item quantity="few">%1$d poena</item>
+        <item quantity="other">%1$d poena</item>
+    </plurals>
+    <plurals name="stars">
+        <item quantity="one">%1$d zvezdica</item>
+        <item quantity="few">%1$d zvezdice</item>
+        <item quantity="other">%1$d zvezdica</item>
+    </plurals>
+    <plurals name="ratings">
+        <item quantity="one">%1$d ocena</item>
+        <item quantity="few">%1$d ocene</item>
+        <item quantity="other">%1$d ocena</item>
+    </plurals>
+    <plurals name="level_next">
+        <item quantity="one">Još %1$d poen do nivoa %2$d</item>
+        <item quantity="few">Još %1$d poena do nivoa %2$d</item>
+        <item quantity="other">Još %1$d poena do nivoa %2$d</item>
+    </plurals>
+    <plurals name="pause_max">
+        <item quantity="one">Pauza ukupno može trajati najviše %1$d sat.</item>
+        <item quantity="few">Pauza ukupno može trajati najviše %1$d sata.</item>
+        <item quantity="other">Pauza ukupno može trajati najviše %1$d sati.</item>
+    </plurals>
+    <plurals name="rate_thanks_points">
+        <item quantity="one">Hvala! Dobio si %1$d poen.</item>
+        <item quantity="few">Hvala! Dobio si %1$d poena.</item>
+        <item quantity="other">Hvala! Dobio si %1$d poena.</item>
+    </plurals>
+</resources>
