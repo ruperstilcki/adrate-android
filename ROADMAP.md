@@ -36,7 +36,7 @@
 - [ ] **Ti:** Google Cloud OAuth: Web klijent + Android klijenti (debug, upload i Play App Signing SHA-1) (play/README.md §3)
 - [ ] **Ti:** u `local.properties` upisati `supabase.url`, `supabase.key`, `google.webClientId`
 - [ ] **Ti:** prijaviti se jednom, pa sebe postaviti za admina u SQL editoru
-- [ ] Objaviti `play/site/privacy-policy.html`, `terms.html`, `account-deletion.html` (GitHub Pages)
+- [x] Objaviti `play/site/privacy-policy.html`, `terms.html`, `account-deletion.html` (GitHub Pages)
 
 **Gotovo kad:** prijava, onboarding, odjava i brisanje naloga rade na telefonu (debug i release).
 
