@@ -54,9 +54,12 @@ Administraciji, da korisnici ponovo prihvate).
    ```bash
    cd ~/Projects/AndroidStudioProjects/AdRate
    npx supabase login                         # otvara browser, klik „Authorize“
-   npx supabase link --project-ref <ref>      # traži lozinku baze iz koraka 3
-   npx supabase db push                       # pita „Do you want to push these migrations?“ → Y
+   npx supabase link --project-ref <ref>      # ako traži lozinku baze, ona je iz koraka 3
+   npx supabase db push --remote              # pita „Do you want to push these migrations?“ → Y
    ```
+   Supabase CLI 3 bez `--remote` radi sa lokalnom bazom (Docker), ne sa projektom na webu.
+   Provera: `npx supabase db query --remote --read-only "select count(*) from public.profiles"`, ili
+   Table Editor u dashboard-u.
 6. Dashboard → **Advisors → Security Advisor**: ne bi trebalo da bude grešaka za `public` šemu.
 7. Lokalni testovi baze (Docker): `npx supabase db start && npx supabase test db`.
 
@@ -71,9 +74,12 @@ Poseban Google Cloud projekat za AdRate (ne `familytreeatlas-play`):
    - Audience: **External** → Next
    - Contact information: tvoja Gmail adresa → Next
    - Čekiraj saglasnost sa „Google API Services: User Data Policy“ → Continue → **Create**
-3. **Audience** → Publishing status „Testing“ → **Publish app** → Confirm. Bez ovoga prijava radi samo za
-   test korisnike. Pošto se traže samo osnovni podaci (ime, e-mail, slika), verifikacija nije potrebna.
-   Ne dodaji logo u Branding: logo traži Google-ovu verifikaciju.
+3. **Audience** ostaje u statusu **Testing**; ne klikći „Publish app“ i ne popunjavaj „App domain“ u Branding-u.
+   Google pravi izuzetak za aplikacije koje traže samo ime, e-mail i profil (Sign in with Google): korisnici ne
+   moraju da budu na listi test korisnika, nema upozorenja i prijava ne ističe posle 7 dana
+   (support.google.com/cloud/answer/15549945, odeljak Testing). „Publish app“ bi tražio početnu stranicu i politiku
+   privatnosti na domenu koji je tvoj i potvrđen u Search Console-u, a `github.io` to ne može da bude.
+   Ako AdRate jednom zatraži još neki Google podatak (scope), izuzetak prestaje i treba sopstveni domen.
 4. **Clients → + Create client**:
    - **Web application**, Name `AdRate web` → Create (polja za origins i redirect URI ostaju prazna).
      Kopiraj **Client ID** (`....apps.googleusercontent.com`). To je ID koji aplikacija koristi:
