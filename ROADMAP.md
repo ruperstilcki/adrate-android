@@ -36,7 +36,7 @@
 - [ ] **Ti:** Google Cloud OAuth: Web klijent + Android klijenti (debug, upload i Play App Signing SHA-1) (play/README.md §3)
 - [ ] **Ti:** u `local.properties` upisati `supabase.url`, `supabase.key`, `google.webClientId`
 - [ ] **Ti:** prijaviti se jednom, pa sebe postaviti za admina u SQL editoru
-- [ ] Objaviti `play/privacy-policy.html`, `terms.html`, `account-deletion.html` (Cloudflare Pages)
+- [ ] Objaviti `play/site/privacy-policy.html`, `terms.html`, `account-deletion.html` (GitHub Pages)
 
 **Gotovo kad:** prijava, onboarding, odjava i brisanje naloga rade na telefonu (debug i release).
 
@@ -80,10 +80,12 @@
 ## Faza 7: Objava
 
 - [x] `play/`: uputstvo, listing tekstovi, pravne stranice, „šta je novo“
-- [x] `.github/workflows/release.yml` (tag `v*` → AAB → Internal testing)
+- [x] `.github/workflows/play.yml` (svaki push na `main` → AAB → Closed testing – Alpha; version code = broj commit-ova)
+- [x] Upload ključ (`upload-keystore.jks`, `keystore.properties`; nisu u git-u)
 - [ ] Ikonica 512, baner 1024×500 i snimci ekrana
 - [ ] Data safety, Content rating (UGC), Target audience 18+, Ads deklaracija, URL za brisanje naloga
-- [ ] CI tajne (potpis, Supabase, OAuth, AdMob, service account)
+- [x] CI tajne za potpis i `PLAY_TRACK=alpha`
+- [ ] CI tajne: Supabase, OAuth, service account (posle prvog ručnog izdanja), AdMob
 
 ## Ručna matrica testova (telefon)
 

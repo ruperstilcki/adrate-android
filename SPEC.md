@@ -31,7 +31,7 @@ Na početku su i isplate i AdMob **isključeni**. Sve je ugrađeno i uključuje 
 |---|---|
 | Ime | AdRate |
 | Paket | `app.adrate` (ne menja se posle prve objave) |
-| Pravne stranice | `https://adrate.pages.dev` (Cloudflare Pages, besplatno), menja se ključem `legal.baseUrl` |
+| Pravne stranice | `https://ruperstilcki.github.io/adrate-android/play/site` (GitHub Pages iz `main`), menja se ključem `legal.baseUrl` |
 | Jezici | engleski (podrazumevano) i srpski latinica |
 | Uzrast | samo 18+ |
 
@@ -80,7 +80,7 @@ Vrednosti dolaze iz `local.properties` (nije u git-u), a na CI-u iz env promenlj
 | `google.webClientId` | `GOOGLE_WEB_CLIENT_ID` | OAuth **Web** client ID (i za Android prijavu) |
 | `admob.appId` | `ADMOB_APP_ID` | samo release; debug uvek koristi Google-ove test ID-jeve |
 | `admob.interstitialId` | `ADMOB_INTERSTITIAL_ID` | samo release |
-| `legal.baseUrl` | `LEGAL_BASE_URL` | opciono, podrazumevano `https://adrate.pages.dev` |
+| `legal.baseUrl` | `LEGAL_BASE_URL` | opciono, podrazumevano `https://ruperstilcki.github.io/adrate-android/play/site` |
 
 Build bez Supabase vrednosti ne pada: aplikacija prikazuje ekran „Server nije podešen“.
 
@@ -294,3 +294,4 @@ Isplate, portal za firme, push notifikacije, preporuke prijatelja, iOS i web ver
 | 4. 12. 2026 | Komentari i prosek vide se tek posle sopstvene ocene. |
 | 4. 12. 2026 | Video upload kroz `uploadAsFlow` (sa napretkom) umesto TUS; bucket-i su javni da bi plejer mogao da kešira po putanji. |
 | 4. 12. 2026 | Compose BOM ostaje 2026.09.00 (2026.12.00 traži compileSdk 37.1), kao u ostalim projektima. |
+| 5. 12. 2026 | Svaki push na `main` šalje build na Play zatvoreno testiranje (Closed testing – Alpha), kao FamilyTreeAtlas i DokuPal; version code je broj commit-ova. Pravne stranice na GitHub Pages umesto Cloudflare-a. |

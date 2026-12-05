@@ -6,17 +6,18 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-// Release version: `appVersion` in gradle.properties, or -PappVersion=1.2.3 (CI takes it from the
-// git tag v1.2.3). The version code follows from it: 1.2.3 -> 10203, so every release counts up.
+// Version name: `appVersion` in gradle.properties, changed by hand when a release gets a new label.
 val appVersion: String = providers.gradleProperty("appVersion").get()
-val appVersionCode: Int = run {
-    val parts = appVersion.split('.').map { it.toIntOrNull() }
-    require(parts.size == 3 && parts.all { it != null && it in 0..99 }) {
-        "appVersion must look like 1.2.3 (each part 0-99), got '$appVersion'"
-    }
-    val (major, minor, patch) = parts.map { it!! }
-    major * 10_000 + minor * 100 + patch
+require(Regex("""\d{1,2}\.\d{1,2}\.\d{1,2}""").matches(appVersion)) {
+    "appVersion must look like 1.2.3 (each part 0-99), got '$appVersion'"
 }
+
+// Every Play upload needs a higher version code. CI passes the commit count of main
+// (-PappVersionCode=…, .github/workflows/play.yml); local builds keep 1, the code of the first,
+// manual upload.
+val appVersionCode: Int = providers.gradleProperty("appVersionCode").orNull
+    ?.let { requireNotNull(it.toIntOrNull()) { "appVersionCode must be a number, got '$it'" } }
+    ?: 1
 
 // Upload-key signing for release builds: keystore.properties next to this project (kept out of
 // git), or SIGNING_* environment variables on CI. Without either, release builds are unsigned.
@@ -59,7 +60,7 @@ android {
         buildConfigField("String", "SUPABASE_URL", "\"${config("supabase.url", "SUPABASE_URL")}\"")
         buildConfigField("String", "SUPABASE_KEY", "\"${config("supabase.key", "SUPABASE_KEY")}\"")
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"${config("google.webClientId", "GOOGLE_WEB_CLIENT_ID")}\"")
-        buildConfigField("String", "LEGAL_BASE_URL", "\"${config("legal.baseUrl", "LEGAL_BASE_URL").ifEmpty { "https://adrate.pages.dev" }}\"")
+        buildConfigField("String", "LEGAL_BASE_URL", "\"${config("legal.baseUrl", "LEGAL_BASE_URL").ifEmpty { "https://ruperstilcki.github.io/adrate-android/play/site" }}\"")
     }
 
     androidResources {
