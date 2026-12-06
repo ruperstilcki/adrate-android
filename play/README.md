@@ -130,7 +130,7 @@ Poseban Google Cloud projekat za AdRate (ne `familytreeatlas-play`):
 
 1. **Create app**: App name `AdRate: Rate Video Ads` (iz `listing/en-US/title.txt`), Default language English (United
    States) – en-US, **App**, **Free**, potvrde (Developer Program Policies, US export laws) → Create app.
-2. **Store settings**: App category **Entertainment**, Contact details: e-mail (vidljiv u prodavnici), website
+2. **Store settings**: App category **Entertainment**, Contact details: e-mail `ruperstilcki90@gmail.com` (javni kontakt za sve aplikacije), website
    `https://ruperstilcki.github.io/adrate-android/play/site/`.
 3. **Main store listing**: tekstovi iz `listing/en-US/` (srpski prevod: Add translations → Serbian, iz `listing/sr/`),
    ikonica 512×512, baner 1024×500, bar 2 snimka ekrana telefona.
@@ -138,7 +138,7 @@ Poseban Google Cloud projekat za AdRate (ne `familytreeatlas-play`):
    - **Privacy policy**: `https://ruperstilcki.github.io/adrate-android/play/site/privacy-policy.html`
    - **App access** („Sign-in details“): All or some functionality is restricted → **+ Add new instructions**.
      Google traži nalog koji uvek radi, na engleskom, bez koraka koje recenzent ne može da prođe. Za prijavu Google
-     nalogom: napravi **poseban Gmail nalog za recenzente** (npr. `adrate.review@gmail.com`), bez 2-Step Verification,
+     nalogom: koristi **poseban Gmail nalog za recenzente**, `ruperstilcki.review@gmail.com` (isti za sve aplikacije; punoletan, bez 2-Step Verification),
      i upiši njegovu adresu i lozinku, uz uputstvo:
      „Tap ‘Continue with Google’ and sign in with the Google account above. Then enter any nickname, confirm you are
      18+ and accept the terms. Watch an ad to the end to rate it; comments open after the rating.“
