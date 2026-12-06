@@ -94,6 +94,8 @@ Poseban Google Cloud projekat za AdRate (ne `familytreeatlas-play`):
      post-kvantnim (PQC) ključem, a Google traži da se registruju svi. Za AdRate (Package name `app.adrate`):
      - `AdRate Play classical`: `86:B1:B3:0B:BD:DC:23:0D:FD:88:FC:22:DD:53:EB:F5:2F:88:50:E3`
      - `AdRate Play PQC`: `73:9A:66:DD:4F:B3:DA:4F:09:85:93:58:F3:34:32:A3:96:64:41:70`
+     - `AdRate Play Android 16-`: `C5:2C:9A:65:4C:40:7D:9F:B7:01:46:B6:8B:20:66:9C:DE:C5:38:C2` (klasični ključ za
+       Android 16 i starije; u Play Console-u je u listi „Previous app signing keys“)
 
      Bez ovoga prijava ne radi u verziji instaliranoj sa Play-a.
 
