@@ -46,6 +46,11 @@ class AdRepository(private val client: SupabaseClient) {
     suspend fun summary(adId: String): AdSummary =
         client.postgrest.rpc("ad_summary", AdIdParam(adId)).decodeAs<AdSummary>()
 
+    /** Counts the user once per ad for the admin's statistics; no points. Only after the ad was watched. */
+    suspend fun recordSiteVisit(adId: String) {
+        client.postgrest.rpc("record_site_visit", AdIdParam(adId))
+    }
+
     @Serializable
     private data class LimitParam(@SerialName("p_limit") val limit: Int)
 

@@ -85,6 +85,8 @@ data class Ad(
     @SerialName("max_rewarded_ratings") val maxRewardedRatings: Int? = null,
     @SerialName("is_active") val isActive: Boolean,
     @SerialName("created_at") val createdAt: String,
+    /** The advertiser's site, https (SPEC §5). */
+    @SerialName("website_url") val websiteUrl: String? = null,
 )
 
 @Serializable
@@ -125,6 +127,7 @@ data class MyRating(
     @SerialName("reason") val reason: String? = null,
     @SerialName("points_awarded") val pointsAwarded: Int,
     @SerialName("created_at") val createdAt: String,
+    @SerialName("website_url") val websiteUrl: String? = null,
 )
 
 @Serializable
@@ -150,6 +153,7 @@ data class AdSummary(
     @SerialName("avg_stars") val avgStars: Double = 0.0,
     @SerialName("like_ratio") val likeRatio: Double = 0.0,
     @SerialName("histogram") val histogram: List<Int> = List(5) { 0 },
+    @SerialName("website_url") val websiteUrl: String? = null,
 )
 
 @Serializable
@@ -228,6 +232,8 @@ data class ReasonRow(
 data class AdDetails(
     @SerialName("summary") val summary: AdSummary = AdSummary(),
     @SerialName("views") val views: ViewStats = ViewStats(),
+    /** How many users opened the website. */
+    @SerialName("site_visits") val siteVisits: Int = 0,
     @SerialName("tags") val tags: Map<String, Int> = emptyMap(),
     @SerialName("age_bands") val ageBands: Map<String, SegmentStats> = emptyMap(),
     @SerialName("genders") val genders: Map<String, SegmentStats> = emptyMap(),

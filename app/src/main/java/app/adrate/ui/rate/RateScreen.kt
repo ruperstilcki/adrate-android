@@ -55,6 +55,7 @@ import app.adrate.data.attempt
 import app.adrate.ui.common.BackButton
 import app.adrate.ui.common.Labels
 import app.adrate.ui.common.StarRatingInput
+import app.adrate.ui.common.VisitSiteButton
 import app.adrate.ui.common.appContainer
 import app.adrate.ui.common.appViewModel
 import app.adrate.ui.navigation.RateRoute
@@ -84,6 +85,19 @@ class RateViewModel(private val container: AppContainer, handle: SavedStateHandl
     val route = handle.toRoute<RateRoute>()
     private val formState = MutableStateFlow(RateForm())
     val form: StateFlow<RateForm> = formState
+    private val websiteState = MutableStateFlow<String?>(null)
+    /** The advertiser's site, if the ad has one (SPEC §5); loaded after the screen opens. */
+    val website: StateFlow<String?> = websiteState
+
+    init {
+        viewModelScope.launch {
+            attempt { container.ads.ad(route.adId).websiteUrl }.onSuccess { websiteState.value = it }
+        }
+    }
+
+    fun recordSiteVisit() {
+        viewModelScope.launch { attempt { container.ads.recordSiteVisit(route.adId) } }
+    }
 
     fun setStars(v: Int) = formState.update { it.copy(stars = v) }
     fun setLiked(v: Boolean) = formState.update { it.copy(liked = v) }
@@ -127,6 +141,7 @@ class RateViewModel(private val container: AppContainer, handle: SavedStateHandl
 fun RateScreen(onBack: () -> Unit, onRated: (adId: String, title: String, points: Int) -> Unit) {
     val vm = appViewModel { c, h -> RateViewModel(c, h) }
     val form by vm.form.collectAsStateWithLifecycle()
+    val website by vm.website.collectAsStateWithLifecycle()
     val container = appContainer()
     val activity = LocalActivity.current
 
@@ -151,6 +166,10 @@ fun RateScreen(onBack: () -> Unit, onRated: (adId: String, title: String, points
         ) {
             Text(vm.route.title, style = MaterialTheme.typography.titleLarge)
             Text(vm.route.brand, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            website?.let { url ->
+                Spacer(Modifier.height(8.dp))
+                VisitSiteButton(url, onOpened = vm::recordSiteVisit)
+            }
             Spacer(Modifier.height(20.dp))
 
             Text(stringResource(R.string.rate_stars_question), style = MaterialTheme.typography.titleMedium)

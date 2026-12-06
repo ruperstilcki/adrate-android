@@ -76,6 +76,7 @@ import app.adrate.ui.common.Labels
 import app.adrate.ui.common.Load
 import app.adrate.ui.common.LoadContent
 import app.adrate.ui.common.StarsDisplay
+import app.adrate.ui.common.VisitSiteButton
 import app.adrate.ui.common.appViewModel
 import app.adrate.ui.navigation.CommentsRoute
 import app.adrate.ui.theme.DislikeRed
@@ -105,6 +106,10 @@ class CommentsViewModel(private val container: AppContainer, handle: SavedStateH
 
     init {
         load()
+    }
+
+    fun recordSiteVisit() {
+        viewModelScope.launch { attempt { container.ads.recordSiteVisit(route.adId) } }
     }
 
     fun load() {
@@ -281,6 +286,11 @@ fun CommentsScreen(onBack: () -> Unit, onNextAd: (String?) -> Unit) {
     ) { padding ->
         LoadContent(data, onRetry = vm::load, modifier = Modifier.padding(padding)) { d ->
             LazyColumn(Modifier.fillMaxSize().padding(padding), contentPadding = PaddingValues(bottom = 16.dp)) {
+                d.summary?.websiteUrl?.let { url ->
+                    item {
+                        VisitSiteButton(url, Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp), onOpened = vm::recordSiteVisit)
+                    }
+                }
                 d.summary?.let { item { SummaryCard(it) } }
                 if (d.threads.isEmpty()) {
                     item {

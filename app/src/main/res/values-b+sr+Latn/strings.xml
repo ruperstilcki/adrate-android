@@ -94,6 +94,8 @@
 
     <!-- Rate -->
     <string name="rate_title">Tvoja ocena</string>
+    <string name="visit_site">Poseti %1$s</string>
+    <string name="visit_site_failed">Nijedna aplikacija ne može da otvori veb stranicu.</string>
     <string name="rate_stars_question">Kako ocenjuješ ovu reklamu?</string>
     <string name="rate_like_question">Da li ti se dopada?</string>
     <string name="rate_like">Dopada mi se</string>
@@ -241,6 +243,9 @@
     <string name="editor_brand">Brend</string>
     <string name="editor_category">Kategorija</string>
     <string name="editor_description">Opis (nije obavezno)</string>
+    <string name="editor_website">Sajt (nije obavezno)</string>
+    <string name="editor_website_hint">Korisnici ga mogu otvoriti posle gledanja reklame, npr. example.com</string>
+    <string name="editor_website_invalid">Upiši adresu sajta, npr. example.com ili https://example.com/ponuda</string>
     <string name="editor_points">Poena po oceni</string>
     <string name="editor_budget">Limit nagrađenih ocena</string>
     <string name="editor_budget_none">Bez limita</string>
@@ -257,6 +262,7 @@
     <string name="stats_reasons">Obrazloženja (poslednjih %1$d)</string>
     <string name="stats_no_reasons">Još nema napisanih obrazloženja.</string>
     <string name="stats_views">Započeto %1$d · završeno %2$d · prekinuto %3$d · završenost %4$d%%</string>
+    <string name="stats_site_visits">Otvorili sajt: %1$d</string>
 
     <string name="reports_empty">Nema otvorenih prijava.</string>
     <string name="reports_meta">Prijava: %1$d · %2$s · %3$s</string>

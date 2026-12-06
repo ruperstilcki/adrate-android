@@ -105,7 +105,8 @@ nije podešeno → prijava → učitavanje `my_status` i `app_config` → ban ek
 | `points_ledger` | svaka promena poena; `unique(reason, ref_id)` | vlasnik | samo funkcije |
 | `app_config` | jedan red: limit, AdMob, N, razmak, pauza, cene, uslovi, min. verzija | svi prijavljeni | admin (samo dozvoljene kolone) |
 | `admin_settings` | eCPM, vrednost poena, fond, pretpostavke kalkulatora | admin | admin |
-| `ads` | naslov, brend, kategorija, video i sličica, trajanje 3–180 s, poeni, budžet, aktivna | aktivne svi, sve admin | admin; nema brisanja |
+| `ads` | naslov, brend, kategorija, video i sličica, trajanje 3–180 s, poeni, budžet, aktivna, sajt oglašivača (`website_url`, samo https) | aktivne svi, sve admin | admin; nema brisanja |
+| `ad_site_visits` | ko je otvorio sajt oglašivača; jedan red po korisniku i reklami | niko direktno (admin zbirno) | samo `record_site_visit` |
 | `ad_views` | početak, kraj, napušteno; **jedan otvoren pregled po korisniku** | vlasnik | samo funkcije |
 | `ratings` | zvezdice, like, oznake, privatno „zašto“, poeni; `unique(user, ad)` | vlasnik i admin | samo `submit_rating` |
 | `comments`, `comment_likes`, `comment_reports`, `user_blocks` | komentari i moderacija | po pravilima §8 | samo funkcije |
@@ -157,6 +158,12 @@ Na vrhu je dnevni napredak (nagrađene ocene danas / limit).
 
 ### 7.5 Istorija
 „Moje ocene“: sve ocene sa zvezdicama, oznakama, razlogom i poenima. Dodir otvara komentare.
+
+### 7.6 Sajt oglašivača
+- Ako reklama ima sajt, dugme „Poseti example.com“ je na ekranu za ocenu, u diskusiji i u „Mojim ocenama“, znači tek **posle gledanja**. Dok reklama traje, linka nema.
+- Sajt se otvara u pregledaču (Android: `ACTION_VIEW`; web: nova kartica sa `noopener noreferrer`). AdRate sajtu ne šalje ništa o korisniku.
+- `record_site_visit(ad)` traži završen pregled i beleži korisnika jednom po reklami, za statistiku. Za posetu nema poena, da ne bi bilo lažnih klikova.
+- Adresa: samo `https://`, host sa tačkom, bez `korisnik@` dela, do 500 znakova (provera u bazi, `Website.kt` i `web/src/lib/website.ts`). Admin može da upiše `example.com`; aplikacija dodaje `https://`, a `http://` pretvara u `https://`.
 
 ## 8. Komentari i moderacija
 
@@ -235,12 +242,13 @@ Za svaku reklamu: status, pregledi (završeni / započeti), broj ocena, prosek i
 1. Izbor videa (Photo Picker, `video/mp4`). `VideoMetadata` čita trajanje, dimenzije (uz rotaciju), veličinu i sličicu.
 2. `UploadValidator` traži MP4 sa video zapisom, dužine 5–120 s i do 50 MB, uz upozorenje iznad 20 MB.
 3. `AdUploader` u `applicationScope`, pa se upload nastavlja i kad se izađe sa ekrana: sličica, zatim video sa napretkom, zatim red u `ads` sa `is_active = false`. Ako upis ne uspe, fajlovi se brišu.
+   Uz naslov, brend, kategoriju i opis admin može da upiše i sajt oglašivača (§7.6); menja se i kasnije, u izmeni reklame.
 4. Pregled (običan plejer sa premotavanjem), pa uključivanje.
 
 Preporuka je 720p sa oko 2 Mbps. Postavljaj samo reklame za koje imaš dozvolu.
 
 ### 11.3 Statistika reklame
-Pregledi (započeti, završeni, napušteni, procenat završavanja), prosek i raspodela zvezdica, procenat „dopada“, oznake, uzrast i pol (prosek po grupi) i poslednjih 100 privatnih „zašto“. Na istom ekranu su uključivanje i isključivanje, izmena i pregled.
+Pregledi (započeti, završeni, napušteni, procenat završavanja), prosek i raspodela zvezdica, procenat „dopada“, oznake, uzrast i pol (prosek po grupi) i poslednjih 100 privatnih „zašto“. Ako reklama ima sajt: koliko je korisnika otvorilo sajt (adminovi klikovi se ne broje). Na istom ekranu su uključivanje i isključivanje, izmena i pregled.
 
 ### 11.4 Prijave
 Vidi §8.4.
@@ -298,3 +306,4 @@ Isplate, portal za firme, push notifikacije, preporuke prijatelja, iOS verzija, 
 | 5. 12. 2026 | Svaki push na `main` šalje build na Play zatvoreno testiranje (Closed testing – Alpha), kao FamilyTreeAtlas i DokuPal; version code je broj commit-ova. Pravne stranice na GitHub Pages umesto Cloudflare-a. |
 | 6. 12. 2026 | Google reklame (AdMob) od prvog izdanja, ne „kad dođe vreme“. Dozvola `AD_ID` ostaje, deklaracija Advertising ID = Yes. |
 | 6. 12. 2026 | Web verzija (korisnički deo i admin) na istim Supabase funkcijama, u `web/` kao zaseban javni repo `ruperstilcki/adrate`, hosting Cloudflare Pages. Google reklame na webu (AdSense) kasnije. |
+| 6. 12. 2026 | Sajt oglašivača: link tek posle gledanja (ocena, diskusija, Moje ocene), ne tokom reklame. Broji se koliko je korisnika otvorilo sajt (jednom po reklami), bez poena. Samo https. |

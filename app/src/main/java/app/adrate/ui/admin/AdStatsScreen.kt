@@ -57,6 +57,7 @@ import app.adrate.ui.common.SectionTitle
 import app.adrate.ui.common.StarsDisplay
 import app.adrate.ui.common.appViewModel
 import app.adrate.ui.common.pointsText
+import app.adrate.ui.common.VisitSiteButton
 import app.adrate.ui.navigation.AdStatsRoute
 import app.adrate.ui.theme.DislikeRed
 import app.adrate.ui.theme.LikeGreen
@@ -212,6 +213,12 @@ private fun Overview(d: AdStatsData, onActive: (Boolean) -> Unit) {
                 stringResource(R.string.stats_views, v.started, v.completed, v.abandoned, completion),
                 style = MaterialTheme.typography.bodyMedium,
             )
+            d.ad.websiteUrl?.let { url ->
+                Spacer(Modifier.height(8.dp))
+                Text(stringResource(R.string.stats_site_visits, d.details.siteVisits), style = MaterialTheme.typography.bodyMedium)
+                // The admin's own clicks are not counted.
+                VisitSiteButton(url, compact = true)
+            }
         }
     }
 }

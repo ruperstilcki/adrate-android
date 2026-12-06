@@ -1,5 +1,7 @@
 package app.adrate.ui.admin
 
+import app.adrate.util.Website
+import androidx.compose.ui.focus.onFocusChanged
 import android.content.Context
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -88,14 +90,19 @@ data class EditorForm(
     val category: String = "other",
     val pointsReward: String = "10",
     val maxRewarded: String = "",
+    val website: String = "",
     val isActive: Boolean = false,
 ) {
     val points: Int? get() = pointsReward.toIntOrNull()?.takeIf { it in 0..1000 }
     val maxRewardedValue: Int? get() = maxRewarded.toIntOrNull()?.takeIf { it > 0 }
     val maxRewardedValid: Boolean get() = maxRewarded.isBlank() || maxRewardedValue != null
+    val websiteParsed: Website.Parsed get() = Website.parse(website)
+    val websiteValid: Boolean get() = websiteParsed != Website.Parsed.Invalid
+    /** What is saved: https added, host in lower case; null for none. */
+    val websiteUrl: String? get() = (websiteParsed as? Website.Parsed.Valid)?.url
     val valid: Boolean
         get() = title.isNotBlank() && title.length <= 100 && brand.isNotBlank() && brand.length <= 60 &&
-            points != null && maxRewardedValid
+            points != null && maxRewardedValid && websiteValid
 }
 
 /** The picked file and what the validator says about it (new ads only). */
@@ -138,6 +145,7 @@ class AdEditorViewModel(private val container: AppContainer, handle: SavedStateH
                         category = ad.category,
                         pointsReward = ad.pointsReward.toString(),
                         maxRewarded = ad.maxRewardedRatings?.toString().orEmpty(),
+                        website = ad.websiteUrl.orEmpty(),
                         isActive = ad.isActive,
                     )
                     loadState.value = Load.Ready(Unit)
@@ -181,6 +189,7 @@ class AdEditorViewModel(private val container: AppContainer, handle: SavedStateH
                     category = f.category,
                     pointsReward = f.points ?: 0,
                     maxRewardedRatings = f.maxRewardedValue,
+                    websiteUrl = f.websiteUrl,
                 ),
             )
             doneState.value = true
@@ -199,6 +208,7 @@ class AdEditorViewModel(private val container: AppContainer, handle: SavedStateH
                         category = f.category,
                         pointsReward = f.points ?: 0,
                         maxRewardedRatings = f.maxRewardedValue,
+                        websiteUrl = f.websiteUrl,
                         isActive = f.isActive,
                     ),
                 )
@@ -414,6 +424,24 @@ private fun Fields(form: EditorForm, update: ((EditorForm) -> EditorForm) -> Uni
         label = { Text(stringResource(R.string.editor_description)) },
         minLines = 2,
         modifier = Modifier.fillMaxWidth(),
+    )
+    Spacer(Modifier.height(8.dp))
+    OutlinedTextField(
+        value = form.website,
+        onValueChange = { v -> update { it.copy(website = v.take(Website.MAX_LENGTH)) } },
+        label = { Text(stringResource(R.string.editor_website)) },
+        placeholder = { Text("example.com") },
+        isError = !form.websiteValid,
+        supportingText = {
+            Text(stringResource(if (form.websiteValid) R.string.editor_website_hint else R.string.editor_website_invalid))
+        },
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, autoCorrectEnabled = false),
+        modifier = Modifier.fillMaxWidth().onFocusChanged { focus ->
+            // Shows what will be saved once the field is left: https added, host in lower case.
+            val url = form.websiteUrl
+            if (!focus.isFocused && url != null && url != form.website) update { it.copy(website = url) }
+        },
     )
     Spacer(Modifier.height(8.dp))
     Row {

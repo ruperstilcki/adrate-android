@@ -1,5 +1,13 @@
 package app.adrate.ui.common
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.widget.Toast
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.core.net.toUri
+import app.adrate.util.Website
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -245,4 +253,34 @@ fun ConfirmDialog(
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
     )
+}
+
+/**
+ * The advertiser's website, offered once the ad was watched (SPEC §5). It opens in the browser; [onOpened] counts the
+ * visit for the admin's statistics (left out on the admin's own screens).
+ */
+@Composable
+fun VisitSiteButton(url: String, modifier: Modifier = Modifier, compact: Boolean = false, onOpened: () -> Unit = {}) {
+    val context = LocalContext.current
+    val open: () -> Unit = {
+        val intent = Intent(Intent.ACTION_VIEW, url.toUri())
+            .addCategory(Intent.CATEGORY_BROWSABLE)
+        try {
+            context.startActivity(intent)
+            onOpened()
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(context, R.string.visit_site_failed, Toast.LENGTH_SHORT).show()
+        }
+    }
+    val content: @Composable () -> Unit = {
+        Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(
+            stringResource(R.string.visit_site, Website.host(url)),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+    if (compact) TextButton(onClick = open, modifier = modifier) { content() }
+    else FilledTonalButton(onClick = open, modifier = modifier) { content() }
 }

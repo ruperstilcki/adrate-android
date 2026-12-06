@@ -96,6 +96,8 @@
 
     <!-- Rate -->
     <string name="rate_title">Your rating</string>
+    <string name="visit_site">Visit %1$s</string>
+    <string name="visit_site_failed">No app can open web pages.</string>
     <string name="rate_stars_question">How would you rate this ad?</string>
     <string name="rate_like_question">Did you like it?</string>
     <string name="rate_like">Like</string>
@@ -245,6 +247,9 @@
     <string name="editor_brand">Brand</string>
     <string name="editor_category">Category</string>
     <string name="editor_description">Description (optional)</string>
+    <string name="editor_website">Website (optional)</string>
+    <string name="editor_website_hint">Users can open it after watching the ad, e.g. example.com</string>
+    <string name="editor_website_invalid">Enter a web address such as example.com or https://example.com/offer</string>
     <string name="editor_points">Points per rating</string>
     <string name="editor_budget">Rewarded ratings limit</string>
     <string name="editor_budget_none">No limit</string>
@@ -261,6 +266,7 @@
     <string name="stats_reasons" tools:ignore="PluralsCandidate">Reasons (%1$d latest)</string>
     <string name="stats_no_reasons">No written reasons yet.</string>
     <string name="stats_views">Started %1$d · completed %2$d · abandoned %3$d · completion %4$d%%</string>
+    <string name="stats_site_visits" tools:ignore="PluralsCandidate">Opened the website: %1$d</string>
 
     <string name="reports_empty">No open reports.</string>
     <string name="reports_meta" tools:ignore="PluralsCandidate">%1$d reports · %2$s · %3$s</string>

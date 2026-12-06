@@ -98,6 +98,7 @@ class AdminRepository(private val client: SupabaseClient) {
         @SerialName("category") val category: String,
         @SerialName("points_reward") val pointsReward: Int,
         @SerialName("max_rewarded_ratings") val maxRewardedRatings: Int?,
+        @SerialName("website_url") val websiteUrl: String?,
         @SerialName("is_active") val isActive: Boolean,
     )
 
@@ -115,6 +116,7 @@ class AdminRepository(private val client: SupabaseClient) {
         @SerialName("height") val height: Int? = null,
         @SerialName("points_reward") val pointsReward: Int,
         @SerialName("max_rewarded_ratings") val maxRewardedRatings: Int? = null,
+        @SerialName("website_url") val websiteUrl: String? = null,
         @SerialName("is_active") val isActive: Boolean = false,
     )
 
@@ -158,6 +160,7 @@ class AdUploader(
         val category: String,
         val pointsReward: Int,
         val maxRewardedRatings: Int?,
+        val websiteUrl: String?,
     )
 
     private val stateFlow = MutableStateFlow<State>(State.Idle)
@@ -190,6 +193,7 @@ class AdUploader(
                         height = ad.metadata.height,
                         pointsReward = ad.pointsReward,
                         maxRewardedRatings = ad.maxRewardedRatings,
+                        websiteUrl = ad.websiteUrl,
                     ),
                 )
             }

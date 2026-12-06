@@ -33,6 +33,21 @@ class ModelsDecodingTest {
         assertNull(ads.single().description)
     }
 
+    @Test fun `website in the summary, my ratings and the admin details`() {
+        val s = json.decodeFromString<AdSummary>(
+            """{"ratings":1,"avg_stars":4,"like_ratio":1,"histogram":[0,0,0,1,0],"website_url":"https://example.com"}""",
+        )
+        assertEquals("https://example.com", s.websiteUrl)
+        // A server without the website column (before the migration) still decodes.
+        assertNull(json.decodeFromString<AdSummary>("""{"ratings":0,"avg_stars":0,"like_ratio":0,"histogram":[0,0,0,0,0]}""").websiteUrl)
+        val r = json.decodeFromString<MyRating>(
+            """{"rating_id":"r1","ad_id":"a1","title":"T","brand":"B","thumbnail_path":"a1/thumb.jpg","stars":4,"liked":true,
+               "tags":[],"reason":null,"points_awarded":10,"created_at":"2026-12-06T10:00:00+00:00","website_url":null}""",
+        )
+        assertNull(r.websiteUrl)
+        assertEquals(3, json.decodeFromString<AdDetails>("""{"site_visits":3}""").siteVisits)
+    }
+
     @Test fun `summary numbers may come as integers`() {
         val s = json.decodeFromString<AdSummary>("""{"ratings":0,"avg_stars":0,"like_ratio":0,"histogram":[0,0,0,0,0]}""")
         assertEquals(0.0, s.avgStars, 0.0)

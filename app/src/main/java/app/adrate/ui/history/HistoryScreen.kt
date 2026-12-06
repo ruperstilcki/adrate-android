@@ -48,6 +48,7 @@ import app.adrate.ui.common.PointsBadge
 import app.adrate.ui.common.StarsDisplay
 import app.adrate.ui.common.Thumbnail
 import app.adrate.ui.common.appViewModel
+import app.adrate.ui.common.VisitSiteButton
 import app.adrate.ui.theme.DislikeRed
 import app.adrate.ui.theme.LikeGreen
 import app.adrate.util.formatTimestamp
@@ -62,6 +63,10 @@ class HistoryViewModel(private val container: AppContainer) : ViewModel() {
     val refreshing: StateFlow<Boolean> = refreshingState
 
     fun thumbnailUrl(path: String) = container.ads.thumbnailUrl(path)
+
+    fun recordSiteVisit(adId: String) {
+        viewModelScope.launch { attempt { container.ads.recordSiteVisit(adId) } }
+    }
 
     fun refresh(pull: Boolean = false) {
         viewModelScope.launch {
@@ -97,7 +102,7 @@ fun HistoryScreen(onOpen: (adId: String, title: String) -> Unit) {
                 } else {
                     LazyColumn(contentPadding = PaddingValues(vertical = 8.dp)) {
                         items(list, key = { it.ratingId }) { r ->
-                            RatingCard(r, vm.thumbnailUrl(r.thumbnailPath)) { onOpen(r.adId, r.title) }
+                            RatingCard(r, vm.thumbnailUrl(r.thumbnailPath), onVisit = { vm.recordSiteVisit(r.adId) }) { onOpen(r.adId, r.title) }
                         }
                     }
                 }
@@ -107,7 +112,7 @@ fun HistoryScreen(onOpen: (adId: String, title: String) -> Unit) {
 }
 
 @Composable
-private fun RatingCard(r: MyRating, thumbnailUrl: String, onClick: () -> Unit) {
+private fun RatingCard(r: MyRating, thumbnailUrl: String, onVisit: () -> Unit, onClick: () -> Unit) {
     Card(onClick = onClick, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
         Row(Modifier.padding(12.dp)) {
             Thumbnail(thumbnailUrl, Modifier.width(96.dp).height(54.dp))
@@ -142,6 +147,7 @@ private fun RatingCard(r: MyRating, thumbnailUrl: String, onClick: () -> Unit) {
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                r.websiteUrl?.let { VisitSiteButton(it, compact = true, onOpened = onVisit) }
             }
         }
     }
