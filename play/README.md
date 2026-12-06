@@ -132,8 +132,10 @@ Poseban Google Cloud projekat za AdRate (ne `familytreeatlas-play`):
    States) – en-US, **App**, **Free**, potvrde (Developer Program Policies, US export laws) → Create app.
 2. **Store settings**: App category **Entertainment**, Contact details: e-mail `ruperstilcki90@gmail.com` (javni kontakt za sve aplikacije), website
    `https://ruperstilcki.github.io/adrate-android/play/site/`.
-3. **Main store listing**: tekstovi iz `listing/en-US/` (srpski prevod: Add translations → Serbian, iz `listing/sr/`),
-   ikonica 512×512, baner 1024×500, bar 2 snimka ekrana telefona.
+3. **Main store listing**: tekstovi iz `listing/en-US/` (srpski prevod: Add translations → Serbian, iz `listing/sr/`).
+   Slike su u `listing/en-US/images/`: App icon `icon.png` (512×512), Feature graphic `featureGraphic.png`
+   (1024×500), Phone screenshots `phoneScreenshots/1_en-US.png` … `4_en-US.png` (tim redom, 1080×2275, bez
+   statusne trake). Ikonicu i baner pravi `java play/graphics/StoreArt.java play/listing/en-US/images`.
 4. **App content**:
    - **Privacy policy**: `https://ruperstilcki.github.io/adrate-android/play/site/privacy-policy.html`
    - **App access** („Sign-in details“): All or some functionality is restricted → **+ Add new instructions**.
