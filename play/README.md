@@ -219,7 +219,9 @@ Play ključ: service account je isti kao za ostale aplikacije
    To traži poseban GitHub repo `ruperstilcki.github.io` sa fajlom `app-ads.txt` (red koji daje AdMob → Apps →
    app-ads.txt). Developer website u Play listingu ostaje `https://ruperstilcki.github.io/adrate-android/play/site/`.
 4. Privacy & messaging → **GDPR** poruka (UMP) za EEA/UK; aplikacija je sama prikazuje.
-5. Play Console → Data safety: dodaj Device or other IDs (AdMob).
+5. U `app/src/main/AndroidManifest.xml` obriši red koji uklanja `AD_ID` (do tada aplikacija ne koristi reklamni ID).
+   Play Console → App content: **Advertising ID** → Yes (Advertising or marketing), a u **Data safety** dodaj
+   Device or other IDs (AdMob).
 6. Novi build sa ID-jevima, pa u aplikaciji: Administracija → Monetizacija:
    - upiši eCPM iz AdMob izveštaja (posle prvih nedelja; za početak 1–3 $);
    - ostavi N = 2 i razmak 90 s (ili veće);

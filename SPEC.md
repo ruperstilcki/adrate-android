@@ -295,3 +295,4 @@ Isplate, portal za firme, push notifikacije, preporuke prijatelja, iOS i web ver
 | 4. 12. 2026 | Video upload kroz `uploadAsFlow` (sa napretkom) umesto TUS; bucket-i su javni da bi plejer mogao da kešira po putanji. |
 | 4. 12. 2026 | Compose BOM ostaje 2026.09.00 (2026.12.00 traži compileSdk 37.1), kao u ostalim projektima. |
 | 5. 12. 2026 | Svaki push na `main` šalje build na Play zatvoreno testiranje (Closed testing – Alpha), kao FamilyTreeAtlas i DokuPal; version code je broj commit-ova. Pravne stranice na GitHub Pages umesto Cloudflare-a. |
+| 6. 12. 2026 | Dozvola `AD_ID` je uklonjena iz manifesta dok AdMob nije uključen (build bez AdMob ID-jeva nikad ne pokreće Google SDK), pa je deklaracija Advertising ID = No. |
