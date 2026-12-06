@@ -88,9 +88,14 @@ Poseban Google Cloud projekat za AdRate (ne `familytreeatlas-play`):
      ```
    - **Android**, Name `AdRate debug`, Package name `app.adrate`, SHA-1 debug ključa → Create.
    - **Android**, Name `AdRate upload`, Package name `app.adrate`, SHA-1 upload ključa → Create.
-   - **Android**, Name `AdRate Play`, Package name `app.adrate`, SHA-1 iz Play Console → Test and release →
-     App integrity → **App signing** → App signing key certificate (postoji tek posle prvog AAB-a, korak 5).
-     Bez ovog prijava ne radi u verziji instaliranoj sa Play-a.
+   - Za verziju sa Play-a: po jedan **Android** klijent za svaki ključ kojim Google potpisuje aplikaciju (postoje tek
+     posle prvog AAB-a, korak 5). Play Console → **Protected with Play** → **Play Store protection** → Manage Play app
+     signing → **App signing key certificate**. Nove aplikacije (od 2026) imaju „quantum-ready“ potpis sa klasičnim i
+     post-kvantnim (PQC) ključem, a Google traži da se registruju svi. Za AdRate (Package name `app.adrate`):
+     - `AdRate Play classical`: `86:B1:B3:0B:BD:DC:23:0D:FD:88:FC:22:DD:53:EB:F5:2F:88:50:E3`
+     - `AdRate Play PQC`: `73:9A:66:DD:4F:B3:DA:4F:09:85:93:58:F3:34:32:A3:96:64:41:70`
+
+     Bez ovoga prijava ne radi u verziji instaliranoj sa Play-a.
 
    SHA-1 otisci (debug je ključ ovog računara):
    ```bash
