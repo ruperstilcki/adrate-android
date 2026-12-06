@@ -21,7 +21,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
@@ -52,6 +51,7 @@ import app.adrate.data.attempt
 import app.adrate.ui.common.BackButton
 import app.adrate.ui.common.Labels
 import app.adrate.ui.common.Load
+import app.adrate.ui.common.MeterBar
 import app.adrate.ui.common.LoadContent
 import app.adrate.ui.common.SectionTitle
 import app.adrate.ui.common.StarsDisplay
@@ -202,7 +202,7 @@ private fun Overview(d: AdStatsData, onActive: (Boolean) -> Unit) {
                 val n = s.histogram.getOrElse(star - 1) { 0 }
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 2.dp)) {
                     Text("$star", style = MaterialTheme.typography.labelMedium, modifier = Modifier.width(16.dp))
-                    LinearProgressIndicator(progress = { n.toFloat() / max }, modifier = Modifier.weight(1f).height(6.dp))
+                    MeterBar(progress = { n.toFloat() / max }, modifier = Modifier.weight(1f).height(6.dp))
                     Text("$n", style = MaterialTheme.typography.labelMedium, modifier = Modifier.width(48.dp).padding(start = 8.dp))
                 }
             }
@@ -231,7 +231,7 @@ private fun Tags(tags: Map<String, Int>) {
         tags.entries.sortedByDescending { it.value }.forEach { (tag, n) ->
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 3.dp)) {
                 Text(stringResource(Labels.tag(tag)), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.width(120.dp))
-                LinearProgressIndicator(progress = { n.toFloat() / max }, modifier = Modifier.weight(1f).height(6.dp))
+                MeterBar(progress = { n.toFloat() / max }, modifier = Modifier.weight(1f).height(6.dp))
                 Text("$n", style = MaterialTheme.typography.labelMedium, modifier = Modifier.width(48.dp).padding(start = 8.dp))
             }
         }

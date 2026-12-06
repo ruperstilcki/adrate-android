@@ -21,7 +21,6 @@ import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -58,6 +57,7 @@ import app.adrate.util.formatDuration
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import app.adrate.ui.common.MeterBar
 
 class FeedViewModel(private val container: AppContainer) : ViewModel() {
     private val state = MutableStateFlow<Load<List<FeedAd>>>(Load.Loading)
@@ -143,7 +143,7 @@ private fun DailyProgress(status: MyStatus) {
             style = MaterialTheme.typography.labelLarge,
         )
         Spacer(Modifier.height(4.dp))
-        LinearProgressIndicator(
+        MeterBar(
             progress = { (status.ratedToday.toFloat() / cap).coerceIn(0f, 1f) },
             modifier = Modifier.fillMaxWidth(),
         )

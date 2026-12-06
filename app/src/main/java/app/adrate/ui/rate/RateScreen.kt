@@ -64,6 +64,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
 
 data class RateForm(
     val stars: Int = 0,
@@ -199,8 +201,15 @@ fun RateScreen(onBack: () -> Unit, onRated: (adId: String, title: String, points
                 minLines = 3,
                 modifier = Modifier.fillMaxWidth(),
             )
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Checkbox(checked = form.postPublicly, onCheckedChange = vm::setPostPublicly)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth().toggleable(
+                    value = form.postPublicly,
+                    role = Role.Checkbox,
+                    onValueChange = vm::setPostPublicly,
+                ),
+            ) {
+                Checkbox(checked = form.postPublicly, onCheckedChange = null)
                 Text(stringResource(R.string.rate_post_publicly), style = MaterialTheme.typography.bodyMedium)
             }
             if (form.errorRes != 0) {

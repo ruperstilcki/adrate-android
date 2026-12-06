@@ -56,6 +56,7 @@ import app.adrate.AppContainer
 import app.adrate.R
 import app.adrate.ui.theme.StarGold
 import coil3.compose.AsyncImage
+import androidx.compose.material3.LinearProgressIndicator
 
 /** A ViewModel built from the app's container and the screen's saved state (route arguments). */
 @Composable
@@ -196,6 +197,22 @@ fun Avatar(name: String, url: String?, modifier: Modifier = Modifier, size: Dp =
             AsyncImage(model = url, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         }
     }
+}
+
+/**
+ * A determinate progress bar whose empty part reads as empty: Material 3's default track (secondaryContainer,
+ * a strong brown in this theme) and its stop dot made 0 look like a full bar.
+ */
+@Composable
+fun MeterBar(progress: () -> Float, modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.primary) {
+    LinearProgressIndicator(
+        progress = progress,
+        modifier = modifier,
+        color = color,
+        trackColor = MaterialTheme.colorScheme.surfaceVariant,
+        gapSize = 0.dp,
+        drawStopIndicator = {},
+    )
 }
 
 @Composable

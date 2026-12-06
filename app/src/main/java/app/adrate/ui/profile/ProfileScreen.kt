@@ -56,6 +56,7 @@ import app.adrate.ui.onboarding.ProfileFieldsEditor
 import app.adrate.ui.onboarding.ProfileFieldsSaver
 import app.adrate.util.Levels
 import kotlinx.coroutines.launch
+import app.adrate.ui.common.MeterBar
 
 /** Points, level and stats; the profile (nickname and optional demographics) can be edited (SPEC §9.4). */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -148,7 +149,7 @@ private fun PointsCard(s: MyStatus, onPointsHistory: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall,
             )
             Spacer(Modifier.height(4.dp))
-            LinearProgressIndicator(progress = { level.progress(s.lifetimeEarned) }, modifier = Modifier.fillMaxWidth())
+            MeterBar(progress = { level.progress(s.lifetimeEarned) }, modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(12.dp))
             OutlinedButton(onClick = onPointsHistory) {
                 Icon(Icons.AutoMirrored.Filled.ReceiptLong, contentDescription = null)

@@ -28,7 +28,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -72,6 +71,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import app.adrate.ui.common.MeterBar
 
 sealed interface WatchUi {
     data object Starting : WatchUi
@@ -229,11 +229,7 @@ fun WatchScreen(onBack: () -> Unit, onWatched: (adId: String, viewId: String, ti
     BackHandler(enabled = ui is WatchUi.Playing || ui is WatchUi.Confirming) { confirmLeave = true }
 
     Box(Modifier.fillMaxSize().background(Color.Black)) {
-        ContentFrame(
-            player = vm.player,
-            modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.Fit,
-        )
+        // Header, video and controls are stacked, so neither bar covers the picture.
         Column(Modifier.fillMaxSize().safeDrawingPadding()) {
             Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = { if (ui is WatchUi.Playing) confirmLeave = true else onBack() }) {
@@ -246,7 +242,11 @@ fun WatchScreen(onBack: () -> Unit, onWatched: (adId: String, viewId: String, ti
                     }
                 }
             }
-            Spacer(Modifier.weight(1f))
+            ContentFrame(
+                player = vm.player,
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+                contentScale = ContentScale.Fit,
+            )
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -259,7 +259,7 @@ fun WatchScreen(onBack: () -> Unit, onWatched: (adId: String, viewId: String, ti
                     )
                 }
                 // Not interactive on purpose: no seeking.
-                LinearProgressIndicator(
+                MeterBar(
                     progress = { if (duration > 0) (position.toFloat() / duration).coerceIn(0f, 1f) else 0f },
                     modifier = Modifier.weight(1f),
                 )

@@ -33,7 +33,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
@@ -88,6 +87,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import app.adrate.ui.common.MeterBar
 
 /** One top-level comment with its replies (oldest reply first). */
 data class Thread(val comment: Comment, val replies: List<Comment>)
@@ -383,7 +383,7 @@ private fun SummaryCard(s: AdSummary) {
                 val n = s.histogram.getOrElse(star - 1) { 0 }
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 2.dp)) {
                     Text("$star", style = MaterialTheme.typography.labelMedium, modifier = Modifier.width(16.dp))
-                    LinearProgressIndicator(progress = { n.toFloat() / max }, modifier = Modifier.weight(1f).height(6.dp))
+                    MeterBar(progress = { n.toFloat() / max }, modifier = Modifier.weight(1f).height(6.dp))
                     Text("$n", style = MaterialTheme.typography.labelMedium, modifier = Modifier.width(40.dp).padding(start = 8.dp))
                 }
             }
