@@ -15,7 +15,8 @@
 - Za ocene korisnik skuplja **poene**. Kasnije mogu da se pretvore u novac; za sada nemaju garantovanu vrednost.
 - Vlasnik zarađuje od Google reklama (AdMob) i, kasnije, od firmi koje plaćaju za proverene ocene.
 
-Na početku su i isplate i AdMob **isključeni**. Sve je ugrađeno i uključuje se prekidačem u admin ekranu.
+Isplate su na početku **isključene**. Google reklame (AdMob) idu **od prvog izdanja**, čim postoje AdMob ID-jevi.
+Oba se uključuju prekidačem u admin ekranu.
 
 ## 2. Principi
 
@@ -264,9 +265,9 @@ Engleski (`values/`) i srpski latinica (`values-b+sr+Latn/`), sa izborom u Pode�
 - **Nalog:** brisanje u aplikaciji i preko web stranice.
 - **Uzrast:** 18+ (potvrda u onboarding-u; Target audience u Play Console-u: 18+).
 - **Data safety:**
-  - podaci: e-mail i ime (Google prijava), nadimak, opciona demografija, ocene i komentari, AdMob identifikatori kad su reklame uključene;
+  - podaci: e-mail i ime (Google prijava), nadimak, opciona demografija, ocene i komentari, AdMob podaci (reklamni ID, IP adresa, interakcije, dijagnostika);
   - ništa se ne prodaje; šifrovano u prenosu; brisanje na zahtev.
-- **Reklame:** u Play Console-u označiti „Contains ads“ kad se AdMob uključi, i objaviti `app-ads.txt` na domenu developera.
+- **Reklame:** „Contains ads“ i Advertising ID = Yes u Play Console-u; `app-ads.txt` na domenu developera.
 - **Backup:** podešavanja se ne prenose (`backup_rules` i `data_extraction_rules` isključuju sve).
 
 ## 14. Van opsega (za sada)
@@ -295,4 +296,4 @@ Isplate, portal za firme, push notifikacije, preporuke prijatelja, iOS i web ver
 | 4. 12. 2026 | Video upload kroz `uploadAsFlow` (sa napretkom) umesto TUS; bucket-i su javni da bi plejer mogao da kešira po putanji. |
 | 4. 12. 2026 | Compose BOM ostaje 2026.09.00 (2026.12.00 traži compileSdk 37.1), kao u ostalim projektima. |
 | 5. 12. 2026 | Svaki push na `main` šalje build na Play zatvoreno testiranje (Closed testing – Alpha), kao FamilyTreeAtlas i DokuPal; version code je broj commit-ova. Pravne stranice na GitHub Pages umesto Cloudflare-a. |
-| 6. 12. 2026 | Dozvola `AD_ID` je uklonjena iz manifesta dok AdMob nije uključen (build bez AdMob ID-jeva nikad ne pokreće Google SDK), pa je deklaracija Advertising ID = No. |
+| 6. 12. 2026 | Google reklame (AdMob) od prvog izdanja, ne „kad dođe vreme“. Dozvola `AD_ID` ostaje, deklaracija Advertising ID = Yes. |

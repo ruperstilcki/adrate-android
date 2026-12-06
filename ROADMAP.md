@@ -12,7 +12,7 @@
 | 3 | Gledanje, ocena i poeni | 🔄 kod gotov; testirati na telefonu |
 | 4 | Komentari i moderacija | 🔄 kod gotov; testirati na telefonu |
 | 5 | Profil i statistika | 🔄 kod gotov; testirati na telefonu |
-| 6 | Monetizacija (isključena) | 🔄 kod gotov; AdMob nalog kad dođe vreme |
+| 6 | Monetizacija | 🔄 kod gotov; AdMob od prvog izdanja (nalog i ID-jevi u toku) |
 | 7 | Objava | ⏳ |
 
 ---
@@ -74,7 +74,7 @@
 - [x] `InterstitialPolicy` (N ≥ 2, razmak, pauza, saglasnost), `InterstitialController` (Next-Gen SDK, preloader), UMP
 - [x] Pauza reklama za poene u Podešavanjima (samo dok su reklame uključene)
 - [x] Admin „Monetizacija“ sa kalkulatorom `PausePricing`
-- [ ] **Ti (kad dođe vreme):** AdMob nalog, aplikacija i interstitial jedinica; ID-jevi u `local.properties` / CI; `app-ads.txt`; „Contains ads“ u Play Console-u
+- [ ] **Ti (sada, pre zatvorenog testa):** AdMob nalog, aplikacija i interstitial jedinica; ID-jevi u `local.properties` / CI; `app-ads.txt`; „Contains ads“ u Play Console-u
 - [ ] Test sa test reklamama: interstitial na svake N ocena uz razmak; pauza skida poene i gasi reklame
 
 ## Faza 7: Objava

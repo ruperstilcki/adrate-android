@@ -9,7 +9,7 @@ Sve za objavu je u ovom folderu. Tekstovi za prodavnicu su na engleskom (`listin
 | „Šta je novo“ za sledeće izdanje | `whatsnew/whatsnew-en-US` (najviše 500 znakova) |
 | Sajt sa pravnim stranicama | `site/` (politika privatnosti, uslovi, brisanje naloga) |
 
-Redosled: **1** sajt → **2** Supabase → **3** Google prijava → **4** telefon: prvi admin i reklame → **5** Play Console i prvo izdanje → **6** automatsko slanje sa GitHub-a → **7** AdMob (kad odlučiš).
+Redosled: **1** sajt → **2** Supabase → **3** Google prijava → **4** telefon: prvi admin i reklame → **5** Play Console i prvo izdanje → **6** automatsko slanje sa GitHub-a → **7** AdMob (od prvog izdanja).
 
 Upload ključ (`upload-keystore.jks` + `keystore.properties`, u korenu projekta, nisu u git-u) postoji od 5. 12. 2026.
 **Napravi rezervnu kopiju oba fajla** (USB i password manager). Ako se izgube, upload ključ može da se resetuje
@@ -151,7 +151,8 @@ Poseban Google Cloud projekat za AdRate (ne `familytreeatlas-play`):
      - Personal info: Name (nadimak), Email address, User IDs; opciono: Other info (godište, pol, grad)
      - Photos: profilna slika sa Google naloga
      - App activity: App interactions (ocene, pregledi), Other user-generated content (komentari)
-     - kad se uključi AdMob: Device or other IDs
+     - AdMob (Google-ova lista za Mobile Ads SDK): Device or other IDs, Approximate location (IP), App interactions,
+       Diagnostics
      - Sve je šifrovano u prenosu, ništa se ne prodaje niti deli, a brisanje je moguće (u aplikaciji i preko
        stranice za brisanje).
    - **Data deletion**: `https://ruperstilcki.github.io/adrate-android/play/site/account-deletion.html`
@@ -192,7 +193,7 @@ gh variable set PLAY_TRACK --body alpha
 gh secret set SUPABASE_URL          # isto kao supabase.url
 gh secret set SUPABASE_KEY          # isto kao supabase.key
 gh secret set GOOGLE_WEB_CLIENT_ID  # isto kao google.webClientId
-# kad postoji AdMob (korak 7):
+# AdMob (korak 7):
 gh secret set ADMOB_APP_ID
 gh secret set ADMOB_INTERSTITIAL_ID
 ```
@@ -206,7 +207,7 @@ Play ključ: service account je isti kao za ostale aplikacije
    created on draft app“): `gh variable set PLAY_RELEASE_STATUS --body draft`, a posle odobrenja
    `gh variable delete PLAY_RELEASE_STATUS`.
 
-## 7. AdMob (kad odlučiš da kreneš sa zaradom)
+## 7. AdMob (od prvog izdanja)
 
 1. https://admob.google.com → Apps → Add app → Android, „Yes, it's listed“ (posle objave) → `app.adrate`.
 2. Ad units → **Interstitial**. Kopiraj App ID (`ca-app-pub-…~…`) i Ad unit ID (`ca-app-pub-…/…`):
@@ -219,9 +220,8 @@ Play ključ: service account je isti kao za ostale aplikacije
    To traži poseban GitHub repo `ruperstilcki.github.io` sa fajlom `app-ads.txt` (red koji daje AdMob → Apps →
    app-ads.txt). Developer website u Play listingu ostaje `https://ruperstilcki.github.io/adrate-android/play/site/`.
 4. Privacy & messaging → **GDPR** poruka (UMP) za EEA/UK; aplikacija je sama prikazuje.
-5. U `app/src/main/AndroidManifest.xml` obriši red koji uklanja `AD_ID` (do tada aplikacija ne koristi reklamni ID).
-   Play Console → App content: **Advertising ID** → Yes (Advertising or marketing), a u **Data safety** dodaj
-   Device or other IDs (AdMob).
+5. Play Console → App content: **Advertising ID** → Yes (Advertising or marketing). `AD_ID` u manifest dodaje
+   Google-ov SDK, ne briši ga.
 6. Novi build sa ID-jevima, pa u aplikaciji: Administracija → Monetizacija:
    - upiši eCPM iz AdMob izveštaja (posle prvih nedelja; za početak 1–3 $);
    - ostavi N = 2 i razmak 90 s (ili veće);
