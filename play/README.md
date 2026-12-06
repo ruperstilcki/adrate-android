@@ -108,8 +108,8 @@ Poseban Google Cloud projekat za AdRate (ne `familytreeatlas-play`):
 5. Supabase → **Authentication → Sign In / Providers → Google**:
    - **Enable Sign in with Google**: uključeno
    - **Client IDs**: Web client ID iz koraka 4 (samo on; Android ID-jevi ne idu ovde)
-   - Client Secret (for OAuth): ne treba za prijavu iz aplikacije; ako forma ne prihvata prazno polje, kopiraj
-     secret iz klijenta `AdRate web`.
+   - Client Secret (for OAuth): aplikacija ga ne koristi, ali ga koristi web verzija (adrate.pages.dev, `web/SPEC.md` §8).
+     Upisuje se secret klijenta `AdRate web`; Google ga ceo pokazuje samo kad se napravi (**Add Secret**).
    - **Skip nonce checks**: isključeno (aplikacija šalje nonce)
    - **Save**
 
