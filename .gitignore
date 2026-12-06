@@ -26,3 +26,6 @@ play-service-account*.json
 supabase/.temp/
 supabase/.branches/
 .env
+
+# Web: a separate git repo in web/ (GitHub ruperstilcki/adrate + Cloudflare Pages).
+/web/

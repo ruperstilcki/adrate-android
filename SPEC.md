@@ -272,7 +272,7 @@ Engleski (`values/`) i srpski latinica (`values-b+sr+Latn/`), sa izborom u Pode�
 
 ## 14. Van opsega (za sada)
 
-Isplate, portal za firme, push notifikacije, preporuke prijatelja, iOS i web verzija, video sa drugih servisa.
+Isplate, portal za firme, push notifikacije, preporuke prijatelja, iOS verzija, video sa drugih servisa. Web verzija postoji u `web/` (zaseban repo `ruperstilcki/adrate`, specifikacija u `web/SPEC.md`).
 
 ## 15. Rizici i otvorena pitanja
 
@@ -297,3 +297,4 @@ Isplate, portal za firme, push notifikacije, preporuke prijatelja, iOS i web ver
 | 4. 12. 2026 | Compose BOM ostaje 2026.09.00 (2026.12.00 traži compileSdk 37.1), kao u ostalim projektima. |
 | 5. 12. 2026 | Svaki push na `main` šalje build na Play zatvoreno testiranje (Closed testing – Alpha), kao FamilyTreeAtlas i DokuPal; version code je broj commit-ova. Pravne stranice na GitHub Pages umesto Cloudflare-a. |
 | 6. 12. 2026 | Google reklame (AdMob) od prvog izdanja, ne „kad dođe vreme“. Dozvola `AD_ID` ostaje, deklaracija Advertising ID = Yes. |
+| 6. 12. 2026 | Web verzija (korisnički deo i admin) na istim Supabase funkcijama, u `web/` kao zaseban javni repo `ruperstilcki/adrate`, hosting Cloudflare Pages. Google reklame na webu (AdSense) kasnije. |
