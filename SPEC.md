@@ -1,6 +1,6 @@
 # AdRate: specifikacija
 
-> Verzija 0.1 · 4. 12. 2026 · status: kod za faze 0–6 napisan, čeka nalozi i testiranje na telefonu
+> Verzija 0.1 · 4. 12. 2026 · usklađeno sa kodom 23. 12. 2026 · status: kod za faze 0–6 napisan; Supabase i web verzija rade, Android čeka testiranje na telefonu i prvi Google-ov pregled
 > Redosled rada je u [ROADMAP.md](ROADMAP.md).
 
 ---
@@ -59,13 +59,13 @@ Supabase: Postgres + RLS + SECURITY DEFINER funkcije · Auth (Google) · Storage
 ### 4.2 Struktura
 
 ```
-supabase/migrations/   core, ads, watch_rate, comments, stats, monetization (+ tests/database pgTAP)
+supabase/migrations/   core, ads, watch_rate, comments, stats, monetization, ad_website (+ tests/database pgTAP)
 app/src/main/java/app/adrate/
   data/      Supabase klijent, modeli, repozitorijumi, RpcError, AdUploader
   player/    NoSeekPlayer, WatchTracker, keš i plejer, VideoMetadata + UploadValidator
   ads/       InterstitialPolicy, PausePricing, ConsentManager, InterstitialController
-  ui/        navigation (AuthGate, AppNavHost), feed, watch, rate, comments, history, profile, settings, admin
-  util/      formatiranje, nivoi
+  ui/        navigation (AuthGate, AppNavHost), auth, onboarding, feed, watch, rate, comments, history, profile, settings, admin, common, theme
+  util/      formatiranje, nivoi, sajt oglašivača (Website.kt)
 app/src/test/  JVM testovi
 play/          Play listing, pravne stranice, uputstvo za objavu
 ```

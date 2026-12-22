@@ -5,7 +5,7 @@ Sve za objavu je u ovom folderu. Tekstovi za prodavnicu su na engleskom (`listin
 | Šta | Gde |
 |---|---|
 | Naziv, kratak i pun opis | `listing/<jezik>/title.txt`, `short_description.txt`, `full_description.txt` |
-| Ikonica 512×512, baner 1024×500, snimci ekrana | `listing/en-US/images/` (napraviti) |
+| Ikonica 512×512, baner 1024×500, snimci ekrana | `listing/en-US/images/` |
 | „Šta je novo“ za sledeće izdanje | `whatsnew/whatsnew-en-US` (najviše 500 znakova) |
 | Sajt sa pravnim stranicama | `site/` (politika privatnosti, uslovi, brisanje naloga) |
 

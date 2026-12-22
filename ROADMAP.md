@@ -3,17 +3,18 @@
 > Šta i kako je opisano u [SPEC.md](SPEC.md). Ovde stoji **redosled**.
 > Faze idu redom, a svaka se završava aplikacijom koja radi.
 > **Trenutno:** kod za faze 0–6 je napisan i prolazi build, lint i testove. Sledeće su nalozi (Supabase, Google OAuth), pa testiranje na telefonu i zatvoreno testiranje na Play-u.
+> **Stanje 23. 12. 2026:** Supabase projekat `adrate` i Web OAuth klijent rade (na njima od 6. 12. radi i web verzija, https://adrate.pages.dev, repo `web/`). Sve CI tajne su postavljene, a svaki push na `main` šalje AAB na Closed testing – Alpha kao nacrt (`PLAY_RELEASE_STATUS=draft`). Play API (23. 12.): na Alpha je izdanje 0.1.0 (12) sa statusom „completed“ (isti build i na internom testiranju), a 0.2.0 (15) stoji kao nacrt; da li je prvi pregled završen, pa `PLAY_RELEASE_STATUS` treba obrisati — proveriti.
 
 | Faza | Cilj | Status |
 |---|---|---|
 | 0 | Osnova projekta | ✅ |
-| 1 | Nalozi i prijava | 🔄 kod gotov; ostaju Supabase projekat i Google OAuth |
+| 1 | Nalozi i prijava | 🔄 kod gotov; Supabase i Web OAuth rade; ostaju Android OAuth klijenti i prvi admin (proveriti) |
 | 2 | Admin postavljanje reklama | 🔄 kod gotov; testirati na telefonu |
 | 3 | Gledanje, ocena i poeni | 🔄 kod gotov; testirati na telefonu |
 | 4 | Komentari i moderacija | 🔄 kod gotov; testirati na telefonu |
 | 5 | Profil i statistika | 🔄 kod gotov; testirati na telefonu |
-| 6 | Monetizacija | 🔄 kod gotov; AdMob od prvog izdanja (nalog i ID-jevi u toku) |
-| 7 | Objava | ⏳ |
+| 6 | Monetizacija | 🔄 kod gotov; AdMob ID-jevi postavljeni; fali `app-ads.txt` |
+| 7 | Objava | 🔄 0.1.0 (12) na Alpha; CI šalje nacrte (0.2.0 (15)); pregled proveriti |
 
 ---
 
@@ -32,9 +33,11 @@
 - [x] Google prijava (Credential Manager + Supabase ID token), odjava, ekran „nije podešeno“
 - [x] Onboarding (nadimak, 18+, uslovi, opciona demografija), ban ekran, „potrebno ažuriranje“
 - [x] Podešavanja: jezik, blokirani, pravne stranice, verzija, odjava, brisanje naloga
-- [ ] **Ti:** Supabase projekat (EU, Frankfurt), pa `supabase link` i `supabase db push` (play/README.md §2)
+- [x] **Ti:** Supabase projekat (EU, Frankfurt), pa `supabase link` i `supabase db push` (play/README.md §2)
+  - Projekat je povezan (`supabase/.temp`), a web verzija na njemu radi od 6. 12. Proveriti region: adresa pooler-a je `eu-central-2` (Cirih), ne Frankfurt.
 - [ ] **Ti:** Google Cloud OAuth: Web klijent + Android klijenti (debug, upload i Play App Signing SHA-1) (play/README.md §3)
-- [ ] **Ti:** u `local.properties` upisati `supabase.url`, `supabase.key`, `google.webClientId`
+  - Web klijent radi (prijava na webu). Android klijente proveriti u Google Cloud-u.
+- [x] **Ti:** u `local.properties` upisati `supabase.url`, `supabase.key`, `google.webClientId`
 - [ ] **Ti:** prijaviti se jednom, pa sebe postaviti za admina u SQL editoru
 - [x] Objaviti `play/site/privacy-policy.html`, `terms.html`, `account-deletion.html` (GitHub Pages)
 
@@ -53,6 +56,7 @@
 - [x] Plejer bez premotavanja (`NoSeekPlayer`), `WatchTracker`, keš 150 MB, pauza u pozadini, upozorenje pri izlasku
 - [x] Ekran za ocenu: zvezdice, like/dislike, oznake, „zašto“, javni komentar
 - [x] Feed sa dnevnim napretkom, „Moje ocene“
+- [x] Sajt oglašivača posle gledanja (6. 12. 2026, SPEC §7.6): migracija `ad_website`, `record_site_visit`, broj posetilaca u admin statistici
 - [ ] Ručni test (matrica ispod)
 
 ## Faza 4: Komentari i moderacija
@@ -75,6 +79,7 @@
 - [x] Pauza reklama za poene u Podešavanjima (samo dok su reklame uključene)
 - [x] Admin „Monetizacija“ sa kalkulatorom `PausePricing`
 - [ ] **Ti (sada, pre zatvorenog testa):** AdMob nalog, aplikacija i interstitial jedinica; ID-jevi u `local.properties` / CI; `app-ads.txt`; „Contains ads“ u Play Console-u
+  - ID-jevi su u `local.properties` i CI tajnama (6. 12.). `app-ads.txt` još ne postoji u repo-u `ruperstilcki.github.io`. „Contains ads“ proveriti u Play Console-u.
 - [ ] Test sa test reklamama: interstitial na svake N ocena uz razmak; pauza skida poene i gasi reklame
 
 ## Faza 7: Objava
@@ -82,10 +87,11 @@
 - [x] `play/`: uputstvo, listing tekstovi, pravne stranice, „šta je novo“
 - [x] `.github/workflows/play.yml` (svaki push na `main` → AAB → Closed testing – Alpha; version code = broj commit-ova)
 - [x] Upload ključ (`upload-keystore.jks`, `keystore.properties`; nisu u git-u)
-- [ ] Ikonica 512, baner 1024×500 i snimci ekrana
+- [x] Ikonica 512, baner 1024×500 i snimci ekrana (`play/listing/en-US/images/`, 4 snimka)
 - [ ] Data safety, Content rating (UGC), Target audience 18+, Ads deklaracija, URL za brisanje naloga
 - [x] CI tajne za potpis i `PLAY_TRACK=alpha`
-- [ ] CI tajne: Supabase, OAuth, service account (posle prvog ručnog izdanja), AdMob
+- [x] CI tajne: Supabase, OAuth, service account (posle prvog ručnog izdanja), AdMob (5. i 6. 12. 2026)
+- [x] `PLAY_RELEASE_STATUS=draft` dok aplikacija ne prođe prvi pregled; posle odobrenja ga obrisati
 
 ## Ručna matrica testova (telefon)
 
